@@ -1,0 +1,31 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.10.0+cu128",
+  "portrait_raw_sha256": "1b85b6454c5a60d269aa18c136306eceb64ce0f54a92e691b1601bfbf7b47ccb",
+  "first_run_identical": true,
+  "tile160_vs_whole_371x235": {
+    "mae": 0.47345682978630066,
+    "max_error": 35,
+    "changed_pixels": 644956
+  },
+  "single_tile_vs_whole": {
+    "mae": 0.0,
+    "max_error": 0,
+    "changed_pixels": 0
+  },
+  "batch_collision_and_error": true,
+  "cancel": true,
+  "hd": {
+    "seconds": 10.241,
+    "peak_MiB": 748.3,
+    "size": [
+      7680,
+      4320
+    ]
+  },
+  "cpu_vs_cuda_portrait": {
+    "mae": 0.20295079052448273,
+    "max_error": 11,
+    "changed_pixels": 85314
+  }
+}

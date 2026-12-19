@@ -1,0 +1,7 @@
+# 第三方来源与分发边界
+
+- 作者 CUST 网络依据 [固定版本](https://github.com/jwgdmkj/CUST/tree/037bfa9d912a44bfa4b3454276ce1db66150c7ac) 改写导入。Copyright (c) 2024 Jeongsoo Kim。见 [MIT 全文](CUST-LICENSE.txt)。作者模型参数单独取得，未确认单独公开分发权重的授权。
+- 用于界面和演示的街牌来自 [Bert Seghers](https://commons.wikimedia.org/wiki/File:Street_sign_Trafalgar_Square.JPG)，CC0。宇航员 Eileen Collins 来自 [NASA / scikit-image](https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.astronaut)，公有领域。山景来自 [Jon Sullivan](https://commons.wikimedia.org/wiki/File:TetonsSunrise_crop.jpg)，公有领域。缩放后用作测试，相关机构与人物未为本软件背书。
+- 离线实验含教学数据、作者图片以外的案例及部分仅限本地对照的素材。详见 research/SOURCES.md。docs/V16-SOURCES.md 是公开候选版的来源备份，其中的站内资料相对链接应在原站点中打开。
+- 运行库包括 [Python](https://docs.python.org/3/license.html)、[Tcl/Tk](https://www.tcl-lang.org/software/tcltk/license.html)、[PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE)、[NumPy](https://numpy.org/doc/stable/license.html)、[Pillow](https://github.com/python-pillow/Pillow/blob/main/LICENSE)、[einops](https://github.com/arogozhnikov/einops/blob/main/LICENSE) 及其依赖。保留打包工具收集的许可文件。Windows 版本随 PyTorch 携带 NVIDIA 组件，详见 [CUDA 条款](https://docs.nvidia.com/cuda/eula/index.html) 及 [cuDNN 条款](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/eula.html)。构建工具使用 [PyInstaller](https://pyinstaller.org/en/stable/license.html)。
+- 此表为来源索引，不构成对外再分发许可审查。完整包不应直接推送到公开仓库。源码包未包含作者权重、CUDA 运行库、标准评测图片或课程内部网页。

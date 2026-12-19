@@ -1,6 +1,6 @@
 # CUST Small ×4 ｜从论文问题到可核验结果
 
-[论文展示页源码](https://github.com/long-xiao/CUST-Studio/tree/main/docs) · [预印本 PDF](https://arxiv.org/pdf/2607.11088) · [正式出版](https://doi.org/10.1007/978-3-032-37624-4_26) · [原作者实现](https://github.com/jwgdmkj/CUST/tree/037bfa9d912a44bfa4b3454276ce1db66150c7ac) · [实验协议与素材出处](docs/SOURCES.md)
+[在线展示](https://long-xiao.github.io/CUST-Studio/) · [论文展示页源码](https://github.com/long-xiao/CUST-Studio/tree/main/docs) · [预印本 PDF](https://arxiv.org/pdf/2607.11088) · [正式出版](https://doi.org/10.1007/978-3-032-37624-4_26) · [原作者实现](https://github.com/jwgdmkj/CUST/tree/037bfa9d912a44bfa4b3454276ce1db66150c7ac) · [实验协议与素材出处](docs/SOURCES.md)
 
 Jeongsoo Kim. **CUST: Clustered Unit-level Similarity Transformer for Lightweight Image Super-Resolution.** ECCV 2026, LNCS 17028, pp. 425–444. [arXiv v1](https://arxiv.org/abs/2607.11088v1) 于 2026 年 7 月 13 日提交。本站为独立课程复现。
 
@@ -20,8 +20,8 @@ Jeongsoo Kim. **CUST: Clustered Unit-level Similarity Transformer for Lightweigh
 - 固定 [网络配置](https://github.com/jwgdmkj/CUST/blob/037bfa9d912a44bfa4b3454276ce1db66150c7ac/options/test/CUST_small/test_small_benchmark_x4.yml) 和 [Small ×4 参数](https://github.com/jwgdmkj/CUST/blob/037bfa9d912a44bfa4b3454276ce1db66150c7ac/experiments/pretrained_model/cust_small_x4.pth)。使用 params 分支、FP32、整图、单次推理。参数哈希及快照差异见协议。只验证推理，未重训。
 - 使用 [EDSR 的 benchmark 数据源](https://cv.snu.ac.kr/research/EDSR/benchmark.tar) 中的 HR 与对应 ×4 LR。按亮度通道裁去四周各 4 px，逐图计算 PSNR 和 SSIM 后平均。基准与桌面版分块、大图和浏览器 CPU 体验分开报告。
 - 打开 [论文表 2](https://arxiv.org/pdf/2607.11088#page=9)，对照 [Set5 和 Set14](docs/benchmark/CUST-images.csv) 中 run1、params 行及 [Urban100](docs/study14/Urban100.csv)。三组 PSNR 依次为 32.4532、28.8523、26.5959 dB，论文分别为 32.46、28.85、26.60 dB。接近论文报告精度，不证明训练快照完全一致。
-- 在仓库根目录运行 `python -B docs/verify_scores.py`，用标准库检查导出数据、图表和哈希。该步骤不会重新执行模型。实际运行模型见 [源码说明](README.md#从源码运行) 和 [验证脚本](src/validate.py)。仓库不分发基准原图、权重和内部复现实验包。
+- 在仓库根目录运行 `python -B docs/verify_scores.py`，用标准库检查导出数据、图表和哈希。该步骤不会重新执行模型。实际运行模型见 [源码说明](https://github.com/long-xiao/CUST-Studio/blob/main/README.md#从源码运行) 和 [验证脚本](https://github.com/long-xiao/CUST-Studio/blob/main/src/validate.py)。仓库不分发基准原图、权重和内部复现实验包。
 
 ## 页面实现
 
-HTML、CSS 和 JavaScript 静态文件置于 docs。预计算统计支持切换图表，Canvas 绘制连线，浏览器端独立推理按用户选择在本地读取匹配的权重。结果视频由八个实测页面状态顺序剪辑，静音 32 秒。课程贡献包括选点追踪、干预、JPEG 对照、动画、展示设计和检查，模型与原始研究归原作者。大模型辅助代码、排错与文稿，结论以逐图数据为准。
+HTML、CSS 和 JavaScript 静态文件置于 docs。预计算统计支持切换图表，Canvas 绘制连线，浏览器端独立推理按用户选择在本地读取匹配的权重。[90 秒演示](docs/results.mp4)由网页交互逐帧采集，含中文字幕。推理进度经剪辑，耗时以页面记录为准。课程贡献包括选点追踪、干预、JPEG 对照、动画、展示设计和检查，模型与原始研究归原作者。大模型辅助代码、排错与文稿，结论以逐图数据为准。

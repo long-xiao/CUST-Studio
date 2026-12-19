@@ -8,7 +8,7 @@
 [![原网络代码 MIT 许可](https://img.shields.io/badge/Upstream_Code-MIT-7952A5)](src/CUST-LICENSE.txt)
 [![引用软件](https://img.shields.io/badge/Cite-CFF-955314)](CITATION.cff)
 
-**[打开交互项目页](https://long-xiao.github.io/CUST-Studio/) · [原论文 PDF](https://arxiv.org/pdf/2607.11088) · [复现过程及数据](REPRODUCE.md) · [32 秒实验展示](docs/results.mp4)**
+**[打开交互项目页](https://long-xiao.github.io/CUST-Studio/) · [原论文 PDF](https://arxiv.org/pdf/2607.11088) · [复现过程及数据](REPRODUCE.md) · [90 秒实验演示](docs/results.mp4)**
 
 网页位于 [docs](docs)，下载整个仓库后可直接打开 docs/index.html。页面内的注意力追踪及干预使用预计算数据。自选图推理需自行加载作者权重。实验视频位于页面底部的资料区。
 
@@ -59,7 +59,7 @@
 
 - **网络架构与方法。** 从浅层特征到八个主块，再到两级 PixelShuffle。动画按分窗、匹配、分组、排序、掩码、加权、归位和输出逐步播放。动画轨迹是教学表达，分组及权重来自实测。
 - **注意力追踪。** 在七张示例上选点、换层、看高权重候选及距离统计，联动 Bicubic、模型结果和 HR 参考。高权重只能描述一次加权，无法单凭它判断像素因果贡献。
-- **标准复现。** 查看 Set5、Set14、Urban100 的 119 张图与论文数值，切换 PSNR 和 SSIM。离线完整版含部分观察局部。公开候选版保留数值，移除标准图局部。
+- **标准复现。** 查看 Set5、Set14、Urban100 的 119 张图与论文数值，切换 PSNR 和 SSIM。离线完整版含部分观察局部。公开版保留数值，移除标准图局部。
 - **干预实验。** 对比打乱分组与均匀化权重，查看逐块敏感性、全层强度和误差热力图。例如 Set14 上，仅在第 8 块均匀化时平均下降约 0.196 dB，全层完全均匀化下降约 0.651 dB。
 - **JPEG 压力测试。** 七张样本、五种条件，共 35 组。Q50 时街牌相对 Bicubic 提升 0.828 dB，山景下降 0.205 dB。七图平均仍提高 0.142 dB，但其中五张退步。
 - **浏览器试用。** 独立的 CPU 推理入口支持自选图、整图缩放或局部取样、拖动对比及导出，输入最长边 128 px。桌面端则支持大图与 GPU。

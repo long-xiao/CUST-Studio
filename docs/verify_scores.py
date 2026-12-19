@@ -284,5 +284,5 @@ for f in read('SHA256SUMS').splitlines():
     pp=(site/name).resolve()
     assert site.resolve() in pp.parents and pp.is_file()
     assert hashlib.sha256(pp.read_bytes()).hexdigest()==digest,name
-print('V16 web edition validated. Numerical checks use saved scores. No training, inference or network access.')
+print('Web edition validated. Numerical checks use saved scores. No training, inference or network access.')
 

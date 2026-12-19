@@ -1,6 +1,6 @@
 # CUST Studio · 让小图放大四倍
 
-**[打开论文 Project Page](https://long-xiao.github.io/CUST-Studio/) · [原论文 PDF](https://arxiv.org/pdf/2607.11088) · [复现过程及数据](REPRODUCE.md) · [32 秒实验展示](docs/results.mp4)**
+**[论文 Project Page 源码](https://github.com/long-xiao/CUST-Studio/tree/main/docs) · [原论文 PDF](https://arxiv.org/pdf/2607.11088) · [复现过程及数据](REPRODUCE.md) · [32 秒实验展示](docs/results.mp4)**
 
 网页位于 [docs](docs)，下载整个仓库后可直接打开 docs/index.html。页面内的注意力追踪及干预使用预计算数据。自选图推理需自行加载作者权重。实验视频位于页面底部的资料区。
 

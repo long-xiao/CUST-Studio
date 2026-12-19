@@ -1,6 +1,6 @@
 # CUST Small ×4 ｜从论文问题到可核验结果
 
-[论文展示页](https://long-xiao.github.io/CUST-Studio/) · [预印本 PDF](https://arxiv.org/pdf/2607.11088) · [正式出版](https://doi.org/10.1007/978-3-032-37624-4_26) · [原作者实现](https://github.com/jwgdmkj/CUST/tree/037bfa9d912a44bfa4b3454276ce1db66150c7ac) · [实验协议与素材出处](docs/SOURCES.md)
+[论文展示页源码](https://github.com/long-xiao/CUST-Studio/tree/main/docs) · [预印本 PDF](https://arxiv.org/pdf/2607.11088) · [正式出版](https://doi.org/10.1007/978-3-032-37624-4_26) · [原作者实现](https://github.com/jwgdmkj/CUST/tree/037bfa9d912a44bfa4b3454276ce1db66150c7ac) · [实验协议与素材出处](docs/SOURCES.md)
 
 Jeongsoo Kim. **CUST: Clustered Unit-level Similarity Transformer for Lightweight Image Super-Resolution.** ECCV 2026, LNCS 17028, pp. 425–444. [arXiv v1](https://arxiv.org/abs/2607.11088v1) 于 2026 年 7 月 13 日提交。本站为独立课程复现。
 

@@ -1,6 +1,14 @@
 # CUST Studio · 让小图放大四倍
 
-**[论文 Project Page 源码](https://github.com/long-xiao/CUST-Studio/tree/main/docs) · [原论文 PDF](https://arxiv.org/pdf/2607.11088) · [复现过程及数据](REPRODUCE.md) · [32 秒实验展示](docs/results.mp4)**
+**ECCV 2026 · Unofficial Reproduction**　｜　CUST Small ×4 非官方复现
+
+[![原论文 ECCV 2026](https://img.shields.io/badge/Paper-ECCV_2026-3454B4)](https://doi.org/10.1007/978-3-032-37624-4_26)
+[![原作者代码](https://img.shields.io/badge/Official_Code-CUST-24292F)](https://github.com/jwgdmkj/CUST)
+[![在线交互演示](https://img.shields.io/badge/Live_Demo-4%C3%97-087E70)](https://long-xiao.github.io/CUST-Studio/)
+[![原网络代码 MIT 许可](https://img.shields.io/badge/Upstream_Code-MIT-7952A5)](src/CUST-LICENSE.txt)
+[![引用软件](https://img.shields.io/badge/Cite-CFF-955314)](CITATION.cff)
+
+**[打开交互项目页](https://long-xiao.github.io/CUST-Studio/) · [原论文 PDF](https://arxiv.org/pdf/2607.11088) · [复现过程及数据](REPRODUCE.md) · [32 秒实验展示](docs/results.mp4)**
 
 网页位于 [docs](docs)，下载整个仓库后可直接打开 docs/index.html。页面内的注意力追踪及干预使用预计算数据。自选图推理需自行加载作者权重。实验视频位于页面底部的资料区。
 
@@ -179,6 +187,8 @@ Get-Content qa\gui\gui.json -Encoding UTF8
 已完成 Windows 本地版、批量 PNG 输出、分块推理、JPEG 对照和配套实验。暂未实现文件夹递归导入、任意图片实时注意力、多个模型切换、透明通道原样保留、安装向导及代码签名。未验证全新系统和其他品牌显卡。后续优先做跨设备测试与大图接缝评估。
 
 ## 引用与许可
+
+使用本项目的桌面工具或交互实验时，可从 GitHub 侧栏的 **Cite this repository** 复制 APA 或 BibTeX 引用，元数据见 [CITATION.cff](CITATION.cff)。引用 CUST 方法时，请引用下方原论文。项目页的[实验记录与引用](https://long-xiao.github.io/CUST-Studio/#resources)提供原论文 BibTeX。
 
 Jeongsoo Kim. [CUST: Clustered Unit-level Similarity Transformer for Lightweight Image Super-Resolution](https://doi.org/10.1007/978-3-032-37624-4_26). ECCV 2026, LNCS 17028, pp. 425–444.
 

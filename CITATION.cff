@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite this software for the desktop application and interactive experiments. For the CUST method, please also cite Jeongsoo Kim's original paper listed below."
+type: software
+title: "CUST Studio: Unofficial reproduction of CUST Small ×4"
+authors:
+  - name: "CUST Studio contributors"
+version: "1.0.0"
+repository-code: "https://github.com/long-xiao/CUST-Studio"
+url: "https://long-xiao.github.io/CUST-Studio/"
+references:
+  - type: conference-paper
+    authors:
+      - family-names: Kim
+        given-names: Jeongsoo
+    title: "CUST: Clustered Unit-Level Similarity Transformer for Lightweight Image Super-Resolution"
+    collection-title: "Computer Vision – ECCV 2026"
+    volume: 17028
+    start: 425
+    end: 444
+    year: 2026
+    doi: "10.1007/978-3-032-37624-4_26"
+    url: "https://arxiv.org/abs/2607.11088"

@@ -1,0 +1,77 @@
+#intervention{font-variant-numeric:tabular-nums}
+#intervention [hidden]{display:none!important}
+#labHeading{margin:9px 0}
+.lLead,.lSummary p,.lDetails p,.lSide p{color:#485b75;line-height:1.75}
+.lShell,.lSummary{border:1px solid #ccd8ea;border-radius:15px;background:white;margin:22px 0 14px;overflow:hidden}
+.lShell{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(318px,1fr)}
+.lSettings,.lLine,.lHead,.lTabs,.lDelta,.lBand,.lScale{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lSettings{grid-column:1/-1;background:#f2f6fe;border-bottom:1px solid #dae3f3;padding:14px 24px;gap:14px 38px}
+.lLine,.lTabs,.lHead{font-size:14px}
+.lTabs{gap:3px;border-radius:9px;background:#edf2fb;padding:3px;color:#344c72}
+.lSettings .lTabs{background:#e1e9fa}
+.lTabs button{border-radius:6px;min-width:38px;min-height:35px;padding:4px 12px}
+.lTabs button:hover{background:#dae6ff}
+.lTabs button[aria-pressed=true]{color:white;background:#214df4;font-weight:bold}
+.lLine select{border:1px solid #becbe2;border-radius:7px;min-height:38px;font:inherit;color:#132d55;background:white;padding:3px 24px 3px 10px;cursor:pointer}
+.lCompare,.lSide,.lSummary{padding:22px 26px;min-width:0}
+.lSide{border-left:1px solid #dce4ef}
+.lHead{justify-content:space-between}
+.lTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 7px;user-select:none}
+.lTiles figure{font-size:14px;min-width:0}
+.lTiles figure:nth-child(2){color:#153dd2}
+.lTiles figure div{width:100%;aspect-ratio:1;margin:5px 0 7px;position:relative;overflow:hidden;border-radius:7px;background:#f3f6fb}
+.lTiles img{width:100%;height:100%;transform-origin:0 0;image-rendering:pixelated}
+.lTiles.panning figure div{touch-action:none;cursor:grab}
+.lTiles small{font:14px/1.3 Consolas,monospace}
+.lScale{font-size:13px;margin-top:13px;color:#334763;gap:8px}
+.lScale i{height:9px;background:linear-gradient(90deg,#0a1836,#1972a6,#33cabf,#ffda59,#ff5a2d);border-radius:4px;flex:1;max-width:220px}
+#intervention .lTiny{color:#556984;font-size:13px;line-height:1.5}
+#intervention .lHead.lTiny{margin-top:12px}
+.lDelta{border-top:1px solid #dce4ef;margin-top:16px;padding-top:17px;gap:12px 24px;font-size:14px}
+.lDelta b{font:600 19px Consolas,monospace;color:#173ed0}
+.lSide h3,.lSummary h3{font-size:22px;line-height:1.3;letter-spacing:-.03em;margin:6px 0}
+.lSide p,.lSummary p,.lDetails p{font-size:14px;margin:7px 0 0}
+.lSide .lRule{height:1px;background:#dce4ef;margin:15px 0}
+.lSide #labList{margin-top:9px}
+#labList button{display:grid;align-items:center;width:100%;grid-template-columns:78px 1fr 69px;gap:5px;text-align:left;font-size:13px;height:31px;border-radius:4px;padding:0 5px}
+#labList button:hover,#labList button[aria-pressed=true]{background:#ebf1ff;color:#153edb}
+#labList button[aria-pressed=true] span{font-weight:bold}
+#labList strong{font:14px Consolas,monospace;text-align:right}
+#labList i{position:relative;background:linear-gradient(to right,transparent calc(50% - .5px),#96a8c7 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));height:100%}
+#labList em{position:absolute;height:9px;top:calc(50% - 4px);right:50%;border-radius:2px;min-width:1px;background:#f86738}
+#labList .lPos em{left:50%;right:auto;background:#214df4}
+.lSummary{margin-top:15px}
+.lSeries{display:grid;grid-template-columns:1fr repeat(4,1.25fr);gap:10px;align-items:center;margin-top:11px}
+.lSeries>b{font-size:15px}
+.lSeries button{border:1px solid #e1e8f5;background:#f7f9ff;border-radius:7px;display:grid;grid-template-columns:auto auto;gap:6px;text-align:left;align-items:center;padding:9px 14px;color:#394d69;font-size:13px}
+.lSeries strong{font:600 17px Consolas,monospace;text-align:right;color:#162846}
+.lSeries i{display:block;grid-column:1/-1;width:100%;height:5px;background:#e5ecfa;border-radius:3px}
+.lSeries em{display:block;height:100%;border-radius:3px;background:#ff6937;min-width:1px}
+.lSeries .lPos em{background:#204cf2}
+.lSeries button[aria-pressed=true],.lSeries button:hover{border-color:#214df4;background:#eef3ff}
+.lBand{background:#10244d;color:#c7d7ff;gap:14px 4%;font-size:14px;margin:18px 0 12px;border-radius:8px;padding:15px 20px}
+.lBand b,#labCohort{color:white;font:600 17px Consolas,monospace}
+.lSummary .lFinding{font-weight:bold;color:#15356d;font-size:16px}
+.lDetails summary{color:#1945dd;cursor:pointer;font-size:14px}
+.lDetails .downloads{margin-top:16px;flex-wrap:wrap}
+@media(min-width:961px) and (max-width:1150px){body>nav .links{font-size:12px;gap:10px}body>nav .brand small{display:none}body>nav .external{gap:5px}body>nav .external a:last-child{padding:7px 11px}}
+@media(max-width:1040px){.lCompare,.lSide,.lSummary{padding:18px}.lSettings{gap:8px 19px;padding:13px 17px}.lTiles small{font-size:12px}.lSeries button{padding:9px}.lSeries strong{font-size:15px}.lTabs button{padding:5px 9px}}
+@media(max-width:880px){.lShell{display:block}.lSide{border-left:none;border-top:1px solid #dce4ef}#labList button{height:39px}.lTabs button{min-height:39px}.lSeries{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.lSeries>b{grid-column:1/-1}.lSeries button{display:flex;flex-direction:column;align-items:stretch;text-align:center}.lSeries strong{text-align:center}.lBand{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.lBand b{display:block}.lHead{gap:7px 12px}}
+@media(max-width:600px){
+ .lSettings,.lSide,.lCompare,.lSummary{padding:13px 11px}
+ .lSettings .lLine{justify-content:space-between;width:100%}
+ .lLine,.lHead,.lTabs{gap:5px;font-size:13px}
+ .lTabs{gap:1px}.lTabs button{padding:4px 8px;min-width:34px}
+ .lLine select{padding:4px 8px;max-width:160px}
+ .lTiles{gap:5px;margin-top:12px}.lTiles figure{font-size:13px}.lTiles small{font-size:11.5px;letter-spacing:-.65px;overflow-wrap:normal;line-height:1.4;display:block}
+ .lTiles figure div{margin-bottom:4px}.lCompare .lLine label{display:none}
+ .lDelta{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:10px;margin-top:10px}
+ .lDelta span{grid-column:1/-1}.lDelta b{font-size:15px}
+ #intervention .lHead.lTiny{font-size:12px;gap:7px}.lTiny .lTabs button{min-width:30px;padding:4px}
+ .lSide h3,.lSummary h3{font-size:19px}
+ .lSeries button{padding:7px 2px;font-size:12px}.lSeries strong{font-size:14px;letter-spacing:-.3px}
+ .lSeries i{width:87%;margin:auto}
+ .lBand{padding:13px;font-size:12px}.lBand b,#labCohort{font-size:15px}
+ .lSummary .lFinding{font-size:15px}.lLead{font-size:14px}
+}
+@media(max-width:380px){.lTiles small{font-size:11px;letter-spacing:-.7px}.lSeries strong{font-size:12px}.lTiles figure{font-size:12px}.lTabs button{padding:4px 6px}.lLine select{max-width:124px}.lScale{font-size:12px}.lDelta b{font-size:14px}}

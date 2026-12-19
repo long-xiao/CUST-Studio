@@ -1,0 +1,876 @@
+{
+  "commit": "037bfa9d912a44bfa4b3454276ce1db66150c7ac",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.10.0+cu128",
+  "total_queries": 1835008,
+  "experiments": {
+    "facade-clean": {
+      "max_abs_diff": 0.0,
+      "stage2_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 6.407499313354492e-06,
+          "masked_nonzero": 0,
+          "sha256": "61e3c4e4232ffbd06851c57e97d7ecee28f690f35e94b5324e3668f43dd07ee1"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 6.705522537231445e-07,
+          "masked_nonzero": 0,
+          "sha256": "b9a2863551b3fa4aee39fb6976d9c9f7995df3f8c80e69383d1f656d5f702306"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.682209014892578e-06,
+          "masked_nonzero": 0,
+          "sha256": "ec2c34bd7e53947532b6685200a783236f224ac402a8bed2a807ce2652ca017b"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 7.152557373046875e-07,
+          "masked_nonzero": 0,
+          "sha256": "3e01e06bd3f229b7fc94b02c3659b5a431fb0df10c4c8e8c68c9b8818855a6cb"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 9.834766387939453e-07,
+          "masked_nonzero": 0,
+          "sha256": "51c93e4a1c3609582a801cfaa6add8050eef111aaefb4e1c6c1b013c13e99839"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 9.5367431640625e-07,
+          "masked_nonzero": 0,
+          "sha256": "8288d43cf4b6fdc1b9ce509ce708abe063e7c5243e669748b87308609de57348"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.046627044677734e-07,
+          "masked_nonzero": 0,
+          "sha256": "17dd93d3b1f2bc15a91b2a73680d9eb8e35b56e4103bb79eca2f9b38daa5fc2c"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 2.250075340270996e-06,
+          "masked_nonzero": 0,
+          "sha256": "f86b07cb869697a4d6c169871d1f05f48972bb6871a407797fbc48ece049151b"
+        }
+      ]
+    },
+    "facade-jpeg": {
+      "max_abs_diff": 0.0,
+      "stage2_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.046627044677734e-06,
+          "masked_nonzero": 0,
+          "sha256": "f88b2ee247d409e2f0a914daac4a848313ca0ead7ea19ae86c7050d6de1c94ef"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.1473894119262695e-06,
+          "masked_nonzero": 0,
+          "sha256": "32251f713bcb8c3c9586090cbd7756fa8766a0b7b1fbfba37e9555c3efdda4d7"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 2.384185791015625e-06,
+          "masked_nonzero": 0,
+          "sha256": "858c1384a90f85dfdee3c42c2e9d150f3f90ca4c222702576081369a9a6407cc"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 8.940696716308594e-07,
+          "masked_nonzero": 0,
+          "sha256": "c883923d1c657bcbf72e71a5deb1b8d89a2f34251b9652314cd69fb0b9870018"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 8.344650268554688e-07,
+          "masked_nonzero": 0,
+          "sha256": "c6579b990f27d59ac093ed83d9e3264406486f641bbdc75707896c99bc25556f"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 8.940696716308594e-07,
+          "masked_nonzero": 0,
+          "sha256": "4c1f312d57679b0f01d228710fb1e6d1e0b66a83b63d9c8b8ca304fc927e5405"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 9.5367431640625e-07,
+          "masked_nonzero": 0,
+          "sha256": "af3597af3d0864f22c5c61b538e91b76e3c8c1db5b3d6644a3b894e1a028627b"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 5.036592483520508e-06,
+          "masked_nonzero": 0,
+          "sha256": "cbbf228e4f4fea9db02d80e3d968a19c064cbcc859bdc81cf74e9493343c1e26"
+        }
+      ]
+    },
+    "type-clean": {
+      "max_abs_diff": 0.0,
+      "stage2_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.1980533599853516e-05,
+          "masked_nonzero": 0,
+          "sha256": "3bae189b583a7bc9ac834f5c8b13cb11ee36d9dfe26ed44e4db6340741a070c0"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.2218952178955078e-06,
+          "masked_nonzero": 0,
+          "sha256": "eb3954c55d138a7e0041507e6f7a17c8856ca8f71699a3e2dd9a13c2f47b09f3"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.2069940567016602e-06,
+          "masked_nonzero": 0,
+          "sha256": "e7eb0f3cf435b714202fc31d3617cc3697af4e0b7ba2f2c11db2f26ccedc5380"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 8.642673492431641e-07,
+          "masked_nonzero": 0,
+          "sha256": "5673b7a9617e3eba654280c2a294d809f5c61bbb3c94c3c4eb7fbc0eaac122c0"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 1.2516975402832031e-06,
+          "masked_nonzero": 0,
+          "sha256": "5c49c0a70511f72ecf6a478cf6f05be23fa5a44d6c0d771429bf11380268c118"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 5.811452865600586e-07,
+          "masked_nonzero": 0,
+          "sha256": "4b6aae2daeeac1038909135390c9c5fa826d5bb7d77d04398ae5f8525de1eee5"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.642673492431641e-07,
+          "masked_nonzero": 0,
+          "sha256": "e2727d3f067beb07bd49b18f8577ffdb1f675755f4e975d9f0f9f000ed5af96f"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 1.6987323760986328e-06,
+          "masked_nonzero": 0,
+          "sha256": "b8e78b2673fe4aae6b9c95fe7b88a64d65c7af049be7b55662daa512ad126dfa"
+        }
+      ]
+    },
+    "type-jpeg": {
+      "max_abs_diff": 0.0,
+      "stage2_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 5.453824996948242e-06,
+          "masked_nonzero": 0,
+          "sha256": "3749ffa03f60ae828d10a04563d3db096d0f70e3ab66fcb1a8d519addc692ef4"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.205371856689453e-06,
+          "masked_nonzero": 0,
+          "sha256": "873309afb338d1a73e7243180cd3c2d665f9bd1ffdedb7d80e277df57788d691"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.086162567138672e-06,
+          "masked_nonzero": 0,
+          "sha256": "f8cf8f7819c408611219e1f628434a20c59f3ecb0b7fd5a8ba7385527a1ee3fb"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 8.344650268554688e-07,
+          "masked_nonzero": 0,
+          "sha256": "8f7486078962512cb6cac34531deda0db2c41aa2adeee443484f8982644d748b"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 6.556510925292969e-07,
+          "masked_nonzero": 0,
+          "sha256": "c57384969641659e7d6dda6a52e933f491391e18d5527b4f3bde46437c9983e7"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.2516975402832031e-06,
+          "masked_nonzero": 0,
+          "sha256": "e990458fd049e62d6cd27e4d88c4ee2183fb08cebf3e8015f6f8d971c25249c4"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.642673492431641e-07,
+          "masked_nonzero": 0,
+          "sha256": "a68340a5cd0785a69d98e61d6fe4f64dd7ecfa54538a38e0f597961fa25a9e38"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 2.86102294921875e-06,
+          "masked_nonzero": 0,
+          "sha256": "d437ed9a2c05e66384b2ec8672a90e0ed4592ed9bfc25197ee50a922a3fdab3e"
+        }
+      ]
+    },
+    "portrait-clean": {
+      "max_abs_diff": 0.0,
+      "stage2_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 3.427267074584961e-06,
+          "masked_nonzero": 0,
+          "sha256": "6529092d3e2c48cd8b3ee8de8494e143d52ce9784c57e36ec93049e78524834f"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 1.996755599975586e-06,
+          "masked_nonzero": 0,
+          "sha256": "e99f34c363f9160f62834bd768dc366104cf253dbc76fb619b9854a013b40fca"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.592802047729492e-06,
+          "masked_nonzero": 0,
+          "sha256": "50da08ad22c0206491a7146cd705163b5aa747ecfa1ec8490c610457388e8c10"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 8.344650268554688e-07,
+          "masked_nonzero": 0,
+          "sha256": "e381eb2b9dac299fbb71abf4862d2ba54a4f63644db681afbe63e26a5eb509f1"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 6.258487701416016e-07,
+          "masked_nonzero": 0,
+          "sha256": "3c6c18804900e997f00028527189822117fa5ba580e97a7ac34216941a0d91bf"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 6.556510925292969e-07,
+          "masked_nonzero": 0,
+          "sha256": "ebe1012404dc92153694a59bf99dfa609c6ca56d2e4517a8c550dbab1ac07541"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 9.5367431640625e-07,
+          "masked_nonzero": 0,
+          "sha256": "464d230a34415f1d7ab6f08d3e86111ab7a0cdf96809b1e1cb4182af550d390b"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 3.725290298461914e-06,
+          "masked_nonzero": 0,
+          "sha256": "d008a47d376052159318655855f509ea4c7172e12769789e44848ba7e2195d36"
+        }
+      ]
+    },
+    "portrait-jpeg": {
+      "max_abs_diff": 0.0,
+      "stage2_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 1.0848045349121094e-05,
+          "masked_nonzero": 0,
+          "sha256": "a2d600376163310cd49598026a6ff4b05aff6b96ebe97991dad7b5cec7bd2696"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.817941665649414e-06,
+          "masked_nonzero": 0,
+          "sha256": "25d58d4abf2cc6c7cd3e3a41cc8301a77cafa2db9b70a387ff31337931b16167"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 3.039836883544922e-06,
+          "masked_nonzero": 0,
+          "sha256": "c555ee8c542c940ac5991aa3036070cdea431b1b1393e42038095893e1c899f2"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 9.238719940185547e-07,
+          "masked_nonzero": 0,
+          "sha256": "1987c96a64db0339115b533efe25e2ec6bf6b6585509f5569a72796bd1da5dd2"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 5.662441253662109e-07,
+          "masked_nonzero": 0,
+          "sha256": "1c5f6f6a59def6e34a2fcc22b4e19ae79c28570da54bb901a7adfef7e1e8f2b0"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 8.940696716308594e-07,
+          "masked_nonzero": 0,
+          "sha256": "cfc2b9264db0ffa1c721a6eb36d7400eb3d44ed0496ab5d78c3ebe9a28a41027"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 8.344650268554688e-07,
+          "masked_nonzero": 0,
+          "sha256": "00f4073080fcfb546969316dab0861a2c7693396469f854d8a00678cda1a6a90"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 3.248453140258789e-06,
+          "masked_nonzero": 0,
+          "sha256": "6dacf3eee7f9200aaa4a5b8debed363e206a9a2031477d48c486c04a3ae91e36"
+        }
+      ]
+    },
+    "grain-clean": {
+      "max_abs_diff": 0.0,
+      "stage2_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.9073486328125e-06,
+          "masked_nonzero": 0,
+          "sha256": "37ede8b504644647d5128b1d89214f8990a37836300884b9bb8feb8d86b641cc"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.493661880493164e-07,
+          "masked_nonzero": 0,
+          "sha256": "ce020cf4be9e125e946d0c0961072d6d2da2ce41c271c5e9b3db57c70adc9bfd"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.294778823852539e-06,
+          "masked_nonzero": 0,
+          "sha256": "e384e15f5ff40816cff45b3def204a5a121d8ce5db6a0f2a75e8b41ea439923a"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 4.76837158203125e-07,
+          "masked_nonzero": 0,
+          "sha256": "6592838e52e3257ca64a842ec97e8dca1b2cde45599083e212c98f95ac9a6c5b"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 5.364418029785156e-07,
+          "masked_nonzero": 0,
+          "sha256": "f26031377f1fca789761ab61efdb3881322cf07c585f0f3fd5404d8723d1a729"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 3.5762786865234375e-07,
+          "masked_nonzero": 0,
+          "sha256": "aaa9a6ab6eaaca8f1a68c4be745b37fd4a63d1776ae2d4f9d4ddf049c06bda9b"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 5.811452865600586e-07,
+          "masked_nonzero": 0,
+          "sha256": "01c45e7c6152bd1169b9e0fcbb0c47fc18a0e26e85d10dd6c09f734966947992"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.4603137969970703e-06,
+          "masked_nonzero": 0,
+          "sha256": "7ce8c65e5df3ce31e6d4ad97f4161eadfc17a41982b4a57b9fe61645706f4d08"
+        }
+      ]
+    },
+    "grain-jpeg": {
+      "max_abs_diff": 0.0,
+      "stage2_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 9.480863809585571e-07,
+          "masked_nonzero": 0,
+          "sha256": "f21a2d259778396c51f0e50c997c2c25e79ab32d72da79cdb30b420a82974bc4"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 5.513429641723633e-07,
+          "masked_nonzero": 0,
+          "sha256": "2947b38bbb27ddaa157dd415d0bb705708ca180f1d817dd9b036f596eea9f9fe"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.642673492431641e-07,
+          "masked_nonzero": 0,
+          "sha256": "d38023056115efbb8f3dd33f1de00637a34d1cd04f515d0afd77f4c841093a1f"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 9.238719940185547e-07,
+          "masked_nonzero": 0,
+          "sha256": "5c5fa954ccb79b1cec6ac6187da3e9b48edaa14f1dab42747dde783f1f0258ba"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 3.2782554626464844e-07,
+          "masked_nonzero": 0,
+          "sha256": "04e3f6318a9ce9bd63af3d88c0094eb3eb0d40a25d5463a7cc0d7aa7a28d5710"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.682209014892578e-07,
+          "masked_nonzero": 0,
+          "sha256": "e22746292170795bf5bfd5b87476220e90e402629cd2d97d76301fc056620c67"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 5.662441253662109e-07,
+          "masked_nonzero": 0,
+          "sha256": "821fd4a861d372bf073e9cc0985b513d6faac252f767527b2ae91f9fbc35129b"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.4603137969970703e-06,
+          "masked_nonzero": 0,
+          "sha256": "fecaa43722c1dd8dea98e27efb0eb2ea8a29363d995eb233cab3670a60d68eb2"
+        }
+      ]
+    },
+    "shutters-clean": {
+      "max_abs_diff": 0.0,
+      "baseline_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.672475814819336e-06,
+          "masked_nonzero": 0,
+          "sha256": "631f1d883567655ad2420203e1742edaee5ca91d60021fec3a2e9061d5f3e418"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.087784767150879e-06,
+          "masked_nonzero": 0,
+          "sha256": "31987052a1b6177de50fe14c20e87c0406bc76755313fa75d8ce7c2a93fa6c76"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.473592758178711e-06,
+          "masked_nonzero": 0,
+          "sha256": "df4296dc8dee837544d1ae8b6c1f33a7b0a7ae2164634a9f73f7071ad1337706"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 1.0132789611816406e-06,
+          "masked_nonzero": 0,
+          "sha256": "5a196d103944b5f331c7a188f2496bfd8eed3ebdfdc07e4d37740eb12e0e636a"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 8.344650268554688e-07,
+          "masked_nonzero": 0,
+          "sha256": "0dcc89c57a919fd1831f3fac012c9edcf01a1a33ccbe40217b3f93d45596beb0"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 9.834766387939453e-07,
+          "masked_nonzero": 0,
+          "sha256": "787e8acfc11ab7dae6560c6de4c4f32f5112e07aea1d0eb73ddcb01f88d197e7"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 1.2814998626708984e-06,
+          "masked_nonzero": 0,
+          "sha256": "50e3d82902c744962f7d2aa9e519c731a4e23a551feae08cefdfada009b09675"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 3.3974647521972656e-06,
+          "masked_nonzero": 0,
+          "sha256": "e2a150eed09ea51673ac77f633b71ed67395e57cdb1154e08a61d5e1fbd37ca8"
+        }
+      ]
+    },
+    "shutters-jpeg": {
+      "max_abs_diff": 0.0,
+      "baseline_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.2159347534179688e-05,
+          "masked_nonzero": 0,
+          "sha256": "2a348e0fae21ac1c1ca2a35358b9beeb8bb152cda4170b6ee7503394634d31fe"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 1.5348196029663086e-06,
+          "masked_nonzero": 0,
+          "sha256": "5277f91d00104ab27c611f9523c01d48501d269a374a468cdb36eb66cc467d6d"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 1.9371509552001953e-06,
+          "masked_nonzero": 0,
+          "sha256": "c6c85131105fc1a5532760431f29b70b17ea11f311030b9b052427d22f75c168"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 8.642673492431641e-07,
+          "masked_nonzero": 0,
+          "sha256": "c3ea798835ab77ef9dcfedcaa456023457790fedc087d273aac7923b079f3466"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 1.0132789611816406e-06,
+          "masked_nonzero": 0,
+          "sha256": "e5a62de259367d302e8bdd50748c61701eece43d42da89cce5ba9069cd1d17b0"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 6.258487701416016e-07,
+          "masked_nonzero": 0,
+          "sha256": "4c88e37f19bf59b75df996f9bdc67779806e52944fbcec2b68d346a9e6f23a60"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 1.0728836059570312e-06,
+          "masked_nonzero": 0,
+          "sha256": "6ac36919c55ce52ac9bcdcf4c4b8a0b079552aa3cee7f2bc64320e677b99c113"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 3.6954879760742188e-06,
+          "masked_nonzero": 0,
+          "sha256": "694bd72101374d55c0d030e557878feac93573099158158ed6ef13d4ea6c45af"
+        }
+      ]
+    },
+    "tetons-clean": {
+      "max_abs_diff": 0.0,
+      "baseline_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 5.841255187988281e-06,
+          "masked_nonzero": 0,
+          "sha256": "36204b16995fb2366913564eaaf361e6ab8f8ce837a034ea92b772fb2c960510"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.1920928955078125e-06,
+          "masked_nonzero": 0,
+          "sha256": "bbbd30e35760de43695983378fc3f146a88da2f433f6546f7b40cec207af75c3"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.7285346984863281e-06,
+          "masked_nonzero": 0,
+          "sha256": "e60d3e0a9b5ac99c772d53881dce4ed4b9564221fa3183d2bdff49baa77f299d"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 1.3709068298339844e-06,
+          "masked_nonzero": 0,
+          "sha256": "1496ee5702180f989cae7d3ce88f903d94014736f855900818cbc253a4866995"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 5.960464477539062e-07,
+          "masked_nonzero": 0,
+          "sha256": "7766e3cbc3e043c8a8b58e275af1f427a3e33e94289a1babb0002274f28d9fcb"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 5.066394805908203e-07,
+          "masked_nonzero": 0,
+          "sha256": "f297d1c7c8bb9d4036048e70e2607ba2a3816d43a06d585abee1989db4beb248"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.3709068298339844e-06,
+          "masked_nonzero": 0,
+          "sha256": "de0b316b5fbeb81cdea680a9015dc02408ed0c19ebbfc8b7e412dd95d5296c43"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 3.0994415283203125e-06,
+          "masked_nonzero": 0,
+          "sha256": "531c93f039ec3fec88a7fca409c97111f66acb2e79e1fabcc6a21ab1fd2ca278"
+        }
+      ]
+    },
+    "tetons-jpeg": {
+      "max_abs_diff": 0.0,
+      "baseline_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 3.9637088775634766e-06,
+          "masked_nonzero": 0,
+          "sha256": "00f7da2665d46dcd7c617f61825d22631123aec572055fd167c320a1d68a3455"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 1.3709068298339844e-06,
+          "masked_nonzero": 0,
+          "sha256": "bf5aa806e51a17eef046912ffed1d0459d6f185f7abb4aaebd5dc13a9e1177db"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.9073486328125e-06,
+          "masked_nonzero": 0,
+          "sha256": "bd9ec567a52c2f8e76e275e511e1b42b090ad9abc4721aa0ffc813e4ad14268f"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 6.407499313354492e-07,
+          "masked_nonzero": 0,
+          "sha256": "3f40358c71f19819bc331bc4dc21458925c56d614f8e35c6804d6c0cf00859d8"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 4.76837158203125e-07,
+          "masked_nonzero": 0,
+          "sha256": "879d998647b99832f6524cb2658268283dcf1ddadbd0b58e4961299407ee6d3b"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 9.5367431640625e-07,
+          "masked_nonzero": 0,
+          "sha256": "eb3a699c3d7c319d7d6f5bbc15d90603e859704545748f1a1b4fc1bc88142642"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.344650268554688e-07,
+          "masked_nonzero": 0,
+          "sha256": "c137f85581442d083012e2bd34dc6c0bb07160187a0066a35a3aaefd460b128c"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 3.516674041748047e-06,
+          "masked_nonzero": 0,
+          "sha256": "ba5e6a84aa6b520d58ad178852bc68e6d583f67713cb21c116f3da81fba1312f"
+        }
+      ]
+    },
+    "street-clean": {
+      "max_abs_diff": 0.0,
+      "baseline_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 7.0035457611083984e-06,
+          "masked_nonzero": 0,
+          "sha256": "a7d2eef9149877d359f83498b725bbd04e7c3a86f5c769a31a4ca268df37b4f7"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 1.0132789611816406e-06,
+          "masked_nonzero": 0,
+          "sha256": "e7db0d0846f90c63896c032c53f29b7d1b07257a617bedb6ca2afa8842859acb"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.205371856689453e-06,
+          "masked_nonzero": 0,
+          "sha256": "2f7e89bd6593a451b067e47e07e161d95a4c29e79aae50bad544bf0e5ca231d2"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 7.450580596923828e-07,
+          "masked_nonzero": 0,
+          "sha256": "f09618a2e10d54f307786657ec0f4d88bb55122e25f7773ac3d4c597805ef024"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 9.834766387939453e-07,
+          "masked_nonzero": 0,
+          "sha256": "90433a0c0b563c81590efb51123dd279b9bed276f87c79d59dec124d3046dd02"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 6.556510925292969e-07,
+          "masked_nonzero": 0,
+          "sha256": "5fa4397200d84a3b7a589f267922fd03d2fab1a832fd0943657c34ed8bf5287b"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 8.344650268554688e-07,
+          "masked_nonzero": 0,
+          "sha256": "a12b8263c84c871432016e36c734f52061017bd7bf76ea92be8d3fd3298d3d1b"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 2.1457672119140625e-06,
+          "masked_nonzero": 0,
+          "sha256": "321a27e8eef4c7a0d8bdb7095ec6bca2482f65cfd56ffba4a92d36031e5ea5e5"
+        }
+      ]
+    },
+    "street-jpeg": {
+      "max_abs_diff": 0.0,
+      "baseline_exact_pixels": true,
+      "layers": [
+        {
+          "layer": 1,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 4.708766937255859e-06,
+          "masked_nonzero": 0,
+          "sha256": "1815f2c69b3aafec4327c879d48762f27dddd1366a0a0dd70eafa28edb37f9bc"
+        },
+        {
+          "layer": 2,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.2218952178955078e-06,
+          "masked_nonzero": 0,
+          "sha256": "8124f1c2767dcc895d8ecd23657de4f230ebaf667b1a82e160400f93e7a06492"
+        },
+        {
+          "layer": 3,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.7881393432617188e-06,
+          "masked_nonzero": 0,
+          "sha256": "64a29f19cfd27e049f959d79b4a471a90063072aff7d0c6859456b41bf4be0c1"
+        },
+        {
+          "layer": 4,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 1.0728836059570312e-06,
+          "masked_nonzero": 0,
+          "sha256": "c1e1cd100518b23feec9fbc7bd434c6af09e7fa414b4494421b50ca258336f30"
+        },
+        {
+          "layer": 5,
+          "row_sum_max_error": 3.5762786865234375e-07,
+          "score_check_max_error": 9.238719940185547e-07,
+          "masked_nonzero": 0,
+          "sha256": "011ecee86d6b20d6299f4a3d4424ef6d4c23facf4fd2e0f867dc469df21c3d2f"
+        },
+        {
+          "layer": 6,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 9.238719940185547e-07,
+          "masked_nonzero": 0,
+          "sha256": "83387b2591c2464d129a3c53e836487dbdf943af6ef4d55ca4cf320f842b729b"
+        },
+        {
+          "layer": 7,
+          "row_sum_max_error": 2.384185791015625e-07,
+          "score_check_max_error": 1.430511474609375e-06,
+          "masked_nonzero": 0,
+          "sha256": "7567d16ad4c9dd0c5ba2fe9f6e6d75b02c0a18d37a764d59a34e40bba0e6f873"
+        },
+        {
+          "layer": 8,
+          "row_sum_max_error": 2.980232238769531e-07,
+          "score_check_max_error": 2.8312206268310547e-06,
+          "masked_nonzero": 0,
+          "sha256": "f4212acc2814a591ed7c2df652494058740767e4270a231342013c5f3e5f13d4"
+        }
+      ]
+    }
+  }
+}

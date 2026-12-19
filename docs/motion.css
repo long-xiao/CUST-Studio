@@ -1,0 +1,65 @@
+#motion13,.m13note{--aqua:#6bf0d4;--warm:#ff995f;--lit:#edf6ff;--slate:#b1c7e2;--navy:#0b1930;--edge13:#263e5a}
+#motion13{margin:20px 0 0;background:var(--navy);color:var(--lit);border-radius:17px;overflow:hidden;font:15px/1.5 Arial,"Microsoft YaHei",sans-serif;scroll-margin-top:85px;box-shadow:0 10px 30px #0a244116}
+#motion13 button{font:inherit;color:inherit;cursor:pointer;padding:0;border:none;background:none;touch-action:manipulation;min-height:35px;border-radius:7px;transition:background-color .18s}
+#motion13 button:hover{background:#27415f}
+#motion13 button:disabled{opacity:.34;cursor:default}
+#motion13 :focus-visible{outline:2px solid var(--warm);outline-offset:1px}
+.m13top,.m13top>div,.m13controls,.m13eyebrow,.m13note,#m13stat,.m13line{display:flex;align-items:center}
+.m13top,.m13eyebrow,.m13note,#m13stat{justify-content:space-between}
+.m13top{padding:13px 24px;border-bottom:1px solid var(--edge13);background:#101f39}
+.m13top>div{gap:13px}
+.m13top b{font:bold 22px Arial;letter-spacing:-1px}
+.m13top b span{color:var(--aqua);font-weight:500}
+.m13top i{height:19px;width:1px;background:#47617d}
+#m13tag,#m13pick{color:#ccdbee;font-size:14px}
+#m13points{gap:6px}
+#m13points span{margin-right:8px}
+#m13points button{width:40px;font-weight:bold;background:#203655}
+#m13points button[aria-pressed=true],#motion13 #m13play{color:#082437;background:var(--aqua);font-weight:bold}
+.m13body{display:grid;grid-template-columns:57% 43%}
+.m13stage{background:#09162a;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;position:relative}
+#m13canvas{position:static;inset:auto;width:100%;height:auto;display:block;aspect-ratio:680/480}
+.m13right{display:flex;flex-direction:column;justify-content:center;padding:24px clamp(24px,2.8vw,41px);border-left:1px solid var(--edge13);min-width:0}
+.m13eyebrow{color:var(--aqua);font:700 14px Consolas,monospace;letter-spacing:.08em}
+#m13kind{color:#a2bcd9;font:13px Arial,"Microsoft YaHei",sans-serif;letter-spacing:0}
+#motion13 #m13title{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.035em;line-height:1.3;color:var(--lit);margin:11px 0}
+#motion13 #m13text{color:#c9d8ec;font-size:16px;line-height:1.72;min-height:5.25em;margin:0}
+#m13stat{padding:10px 0;border-top:1px solid var(--edge13);border-bottom:1px solid var(--edge13);margin:16px 0 12px;gap:9px;font-size:14px;color:var(--slate)}
+#m13stat b{font:bold 29px/1.4 Consolas,monospace;color:var(--aqua);letter-spacing:-.04em;white-space:nowrap}
+#m13chart{height:133px;display:flex;justify-content:center;flex-direction:column;gap:5px}
+.m13line{gap:12px;min-height:20px;font:14px/1.3 Consolas,"Microsoft YaHei",monospace;color:#ccdeef}
+.m13line>span{min-width:6.9em}
+.m13line>strong{text-align:right;font-weight:500;min-width:4.4em}
+.m13line>i{height:6px;border-radius:6px;flex:1;background:#223955;overflow:hidden}
+.m13line em{display:block;height:100%;background:#5d9eff;border-radius:6px}
+.m13line:first-child em{background:var(--aqua)}
+.m13line:first-child{color:var(--aqua)}
+.m13bottom{padding:14px 23px 17px;border-top:1px solid var(--edge13)}
+#m13steps{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#m13steps button{border-radius:0;position:relative;line-height:1.15;color:#aec3de;font-size:14px;text-align:center;background:linear-gradient(to right,var(--aqua) var(--f),#2b425f var(--f)) left top / 100% 3px no-repeat;padding:11px 1px 5px}
+#m13steps button[aria-current=step]{color:var(--aqua);font-weight:bold;background-color:#132f43}
+#m13steps button:hover{color:white}
+.m13controls{gap:10px;padding-top:14px}
+#motion13 .m13controls button{min-width:40px;background:#1d3351;font-weight:600}
+#motion13 #m13play{min-width:105px}
+#motion13 #m13again{font:bold 23px Arial}
+#m13seek{flex:1;min-width:32px;width:100px;accent-color:var(--aqua);background:transparent;cursor:pointer}
+#m13time{font:13px Consolas,monospace;color:#d5e4f5;white-space:nowrap}
+.m13note{gap:12px;flex-wrap:wrap;color:#4e627d;font:14px/1.65 Arial,'Microsoft YaHei',sans-serif;margin:13px 0 28px}
+.m13note p{flex:1 1 65%;margin:0}
+.m13note a{font-weight:bold}
+@media(min-width:841px) and (max-width:1100px){.m13right{padding:18px 20px}#motion13 #m13text{font-size:14px;min-height:6.9em}#m13stat{margin:10px 0;padding:7px 0}#m13stat b{font-size:24px}#m13title{min-height:2.6em}.m13line{font-size:13px}}
+@media(max-width:840px){.m13body{display:flex;flex-direction:column}.m13stage{justify-items:center}#m13canvas{max-width:610px}.m13right{border:0;border-top:1px solid var(--edge13);padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;align-items:center}.m13eyebrow,#m13title,#m13text{grid-column:1}#m13stat,#m13chart{grid-column:2}#m13stat{grid-row:1/3;margin:0;padding:2px 0;border-top:0}#m13chart{grid-row:3;height:125px}.m13line{font-size:12px;gap:5px}#motion13 #m13text{font-size:14px;min-height:7em}#m13steps button{font-size:12px}.m13bottom{padding:12px 14px}}
+@media(max-width:640px){
+ #motion13{border-radius:12px}.m13top{padding:10px 12px}.m13top>div{gap:7px}.m13top b{font-size:17px}#m13tag{font-size:12px}#m13pick{display:none}#m13points button{width:34px;min-height:33px}
+ .m13right{display:flex;flex-direction:column;align-items:stretch;padding:14px 17px}
+ .m13eyebrow,#m13kind{font-size:12px}#motion13 #m13title{font-size:21px;margin:4px 0}#motion13 #m13text{min-height:5.1em;font-size:14px;line-height:1.65}
+ #m13stat{padding:5px 0;font-size:13px}#m13stat b{font-size:21px}#m13chart{height:115px;gap:2px;padding-top:5px}
+ #m13steps{grid-template-columns:repeat(4,1fr);gap:5px}#m13steps button{min-height:33px;padding:7px 1px 4px}
+ .m13controls{gap:5px;flex-wrap:wrap;padding-top:8px}.m13bottom{padding:10px}
+ #motion13 #m13play{min-width:79px}#motion13 .m13controls button{min-width:32px;font-size:13px}#m13time{font-size:11px;margin-left:auto}#m13seek{order:2;flex-basis:100%;height:18px}
+ .m13note p{flex-basis:100%}
+}
+@media(max-width:375px){.m13top b,.m13top i{display:none}.m13controls{gap:3px}#motion13 #m13play{min-width:61px}#m13time{font-size:10px}.m13right{padding:11px 12px}#motion13 #m13text{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#motion13 button{transition:none}}
+

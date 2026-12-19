@@ -1,0 +1,294 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src blob:; worker-src blob:; img-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>CUST ×4  |  单图超分辨率 · 一次真实的注意力追踪</title><link rel="stylesheet" href="layout.css"></head>
+<body><nav><a class="brand" href="#top" aria-label="CUST 主页"><svg width="28" height="28" viewBox="0 0 28 28" fill="#224efa"><path d="M0 0h8v8H0zm10 0h8v8h-8zm10 0h8v8h-8zM0 10h8v8H0zm0 10h8v8H0zm10 0h8v8h-8zm10 0h8v8h-8z"/><path d="M13 11h6v6h-6z" fill="#ff6438"/></svg>CUST <small>课程复现</small></a><div class="links"><a href="#architecture">网络架构</a><a href="#method">方法图解</a><a href="#trace">注意力追踪</a><a href="#benchmark">标准复现</a><a href="#intervention">干预实验</a><a href="#quality">压缩实验</a><a href="#resources">资料</a></div><div class="external"><button id="vMenu" aria-expanded="false" aria-controls="vDrawer" aria-label="章节目录"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button><button type="button" id="langSwitch" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg><span>EN</span></button><a href="#try">用自己的图试试 ↘</a></div><div id="vDrawer" hidden><a href="#whole">首页概览</a><a href="#architecture">网络架构</a><a href="#method">方法图解</a><a href="#trace">注意力追踪</a><a href="#benchmark">标准复现</a><a href="#urban14">Urban100</a><a href="#intervention">干预实验</a><a href="#sweep14">逐块与强度</a><a href="#quality">压缩实验</a><a href="#results">统计分析</a><a href="#try">本地超分</a><a href="#resources">资料</a></div></nav><div id="progress15" aria-hidden="true"></div>
+<main id="top"><header id="whole">
+<div class="paper">
+<div class="paperMeta"><span>ECCV 2026</span><span>Jeongsoo Kim</span></div>
+<h1>CUST<span>×4</span></h1>
+<p class="papername">Clustered Unit-level Similarity Transformer<br> for Lightweight Image Super-Resolution</p>
+<h2>放大四倍，哪些细节能回来？</h2>
+<p class="lead">拖动滑杆看街牌上的小字。打开全屏，换成高清原图作对照，再试试 JPEG 压缩后还能读出多少。</p>
+<div class="actions"><a href="#architecture" id="startTour"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.9L14 8 3 14.1Z" fill="currentColor"/></svg>两分钟导览</a><a href="https://arxiv.org/abs/2607.11088">原论文 ↗</a><a href="https://github.com/jwgdmkj/CUST">作者代码 ↗</a></div>
+<div class="credit">非官方课程复现 <span>·</span> Small <span>·</span> 309,213 个参数</div>
+</div><div class="heroFig">
+<div id="wipe"><img fetchpriority="high" src="street-clean-sr.png" id="after" alt="CUST ×4 输出"><img fetchpriority="high" src="street-clean-bc.png" id="before" alt="双三次插值"><b>Bicubic</b><b>CUST ×4</b><div id="divider"><i>↔</i></div><input id="slide" aria-label="左右拖动对比两种结果" type="range" min="0" max="100" value="45"><span id="handleTip">左右拖动对比</span><button class="open15" id="fromHero" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>全屏对比</button></div><div class="heroCaption"><strong id="heroName"></strong><button id="magnify" aria-pressed="false">＋ 放大细节</button><span id="heroScore"></span></div>
+<div id="gallery" class="thumbs"></div></div></header>
+<div class="twelveBand">
+<a href="#method"><small>01 / TRACE</small><b>追踪真实注意力</b><span>探索 8 个主块的特征匹配</span></a>
+<a href="#benchmark"><small>02 / REPRODUCE</small><b>复核 119 张标准图</b><span>三组 PSNR 差距均小于 0.01 dB</span></a>
+<a href="#intervention"><small>03 / TEST</small><b>找出敏感的主块</b><span>逐块改变权重，检验降幅</span></a>
+<a href="#try"><small>04 / TRY</small><b>用自己的图做超分</b><span>本地运行，图片留在浏览器</span></a>
+</div>
+<aside id="tour" hidden aria-label="两分钟导览">
+<div><span id="tourCount"></span><strong id="tourTip" aria-live="polite"></strong></div>
+<div><button id="tourPrev" aria-label="导览上一步">←</button><button id="tourNext">下一站 →</button><button id="tourExit" aria-label="退出导览">×</button></div><i id="tourProgress"></i></aside><section id="architecture">
+<div class="kicker">01A　/　CUST-SMALL ×4</div>
+<h2>从一张小图到四倍分辨率</h2>
+<p class="vsub">同一个字母上的两条边，可能相隔很远。CUST 先找特征相近的位置，再决定各自贡献多少。点击下图，跟着一张 128 × 128 的街牌走过网络。尺寸按高 × 宽 × 通道标注。</p>
+<div id="vArch">
+<div class="vRail">
+<div class="vSkip vInner"><span>特征残差</span></div>
+<div id="vNodes" role="group" aria-label="网络的五个阶段">
+<button data-node="0"><span class="vArt"><img loading="lazy" decoding="async" src="street-clean-lr.png" alt=""></span><b>输入图像</b><small>128² × 3</small></button>
+<button data-node="1"><span class="vArt vStack"><i></i><i></i><i></i></span><b>浅层特征</b><small>128² × 30</small></button>
+<button data-node="2"><span class="vArt vBlocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>主块 × 8</b><small>128² × 30</small></button>
+<button data-node="3"><span class="vArt vPixel"><i></i><i></i><i></i></span><b>两次上采样</b><small>256² → 512²</small></button>
+<button data-node="4"><span class="vArt"><img loading="lazy" decoding="async" src="street-clean-sr.png" alt=""></span><b>重建图像</b><small>512² × 3</small></button>
+</div><div class="vSkip vOuter"><span>双线性插值 ×4</span></div>
+</div>
+<div class="vArchBody">
+<div class="vStage" aria-live="polite"><div class="kicker" id="vOp"></div><h3 id="vTitle"></h3><p id="vDesc"></p><a id="vJump" href="#method"></a></div>
+<div id="vBlocksPanel"><div class="vRow"><b>选择主块</b><span id="vPatch"></span></div><div id="vChoose"><button data-b="1" aria-label="第 1 个网络块">01</button><button data-b="2" aria-label="第 2 个网络块">02</button><button data-b="3" aria-label="第 3 个网络块">03</button><button data-b="4" aria-label="第 4 个网络块">04</button><button data-b="5" aria-label="第 5 个网络块">05</button><button data-b="6" aria-label="第 6 个网络块">06</button><button data-b="7" aria-label="第 7 个网络块">07</button><button data-b="8" aria-label="第 8 个网络块">08</button></div>
+<div class="vFlow"><span>CUST</span> → <span>MEDA</span> → <span>3×3</span> → <b>⊕</b></div>
+<a href="#trace" id="vExplore">在追踪器中查看这个主块 ↘</a></div>
+</div></div>
+<p class="small">教学示意按作者代码绘制。蓝色图形表示运算和形状，首尾图为同一次实测的输入与输出。追踪器展示 CUST 分支的实际注意力，默认保留你上次选择的样本。 <a href="https://github.com/jwgdmkj/CUST/blob/037bfa9d912a44bfa4b3454276ce1db66150c7ac/basicsr/archs/cust_arch.py">核对网络源码 ↗</a></p></section>
+<section id="method"><div class="kicker">01B　/　INSIDE CUST</div><h2>一扇窗，能从另一扇窗学到什么？</h2>
+<div id="motion13" data-local-file tabindex="0" role="group" aria-label="CUST">
+<div class="m13top">
+<div><b>CUST<span> ×4</span></b><i></i><span id="m13tag"></span></div>
+<div id="m13points"><span id="m13pick"></span><button data-pt="0">A</button><button data-pt="1">B</button><button data-pt="2">C</button></div></div>
+<div class="m13body">
+<div class="m13stage"><canvas id="m13canvas" width="1360" height="960" role="img"></canvas></div>
+<div class="m13right"><div class="m13eyebrow"><span id="m13index"></span><span id="m13kind"></span></div><h3 id="m13title"></h3><p id="m13text"></p>
+<div id="m13stat"></div><div id="m13chart"></div>
+</div></div>
+<div class="m13bottom"><div id="m13steps"></div>
+<div class="m13controls">
+<button id="m13play"></button><button id="m13prev">Ⅰ◀</button><button id="m13next">▶Ⅰ</button><button id="m13again">↻</button><span id="m13time"></span><input type="range" id="m13seek" min="0" max="32" step=".01" value="0"><button id="m13rate">1×</button>
+</div>
+</div>
+</div>
+<div class="m13note" data-local-file><p id="m13note"></p><a id="m13carry" href="#trace"></a></div><p class="sub">沿着橙色的点走四步。前三步读取第 4 个网络块的真实数据，最后一步对照完整模型的输出。</p>
+<div class="lesson">
+<div class="guide" id="guide"><button><i>01</i>选代表</button><button><i>02</i>筛候选</button><button><i>03</i>看权重</button><button><i>04</i>看结果</button></div>
+<div class="spread"><div class="visual">
+<div class="frame"><img loading="lazy" decoding="async" src="facade-clean-lr.png" alt="模拟窗框的左上分区"><svg id="storySvg" viewBox="0 0 80 80" role="img" aria-label="查询点与分组位置"></svg></div>
+<div class="vkey"><span>● 选点 <b id="pointId"></b></span><span id="exKey"></span></div></div>
+<div class="lessonBody"><div class="between"><b>换个点试试</b><div class="mini" id="presets"><button>A</button><button>B</button><button>C</button></div></div>
+<div aria-live="polite"><h3 id="question"></h3><p id="lessonText"></p></div>
+<div id="evidence"></div>
+<div class="controls"><button id="back">← 上一步</button><a href="#trace" id="carry">用这个点自由探索 ↘</a><button id="advance">下一步 →</button></div>
+</div></div></div>
+<p class="small">模拟窗框 · 仅下采样 · 左上 80 × 80 分区。点、框和连线是根据模型记录绘制的标记。注意力权重只反映该分支的一次加权，不能说明某个点对最终像素的因果贡献。<a href="window.json" download>下载三个点的原始记录 ↓</a></p>
+<details class="math"><summary>展开公式，了解连线从哪里来</summary><div><span>① 计算代表特征</span><code>μⱼ = mean { xₚ | p ∈ Wⱼ }</code><p>每个 8 × 8 窗口内，64 个位置的特征取均值。</p></div><div><span>② 分配窗口编号</span><code>gᵢ = argmaxⱼ (xᵢ · μⱼ)</code><p>每个位置在所属的 80 × 80 分区中，对照 100 个代表向量。排序后，每组查询包含 64 个位置，两侧各扩展 32 个作为候选。</p></div><div><span>③ 对有效键加权</span><code>Aᵢⱼ = softmaxⱼ (sᵢⱼ)</code><p>同编号的有效键取 sᵢⱼ = qᵢ · kⱼ / √30，其余位置的分数直接替换为 −10,000。网页直接读取该层 softmax 后的 A，随后模型还会聚合值向量、应用门控和投影。</p></div></details></section>
+<div id="trace" class="sectiontitle"><div class="kicker">02　/　ATTENTION EXPLORER</div><h2>选一个点，看看它向哪里取信息</h2><p>橙色是你选的位置，蓝点是权重最高的键。试试切换第 1、4、8 个网络块，观察连线如何变化。</p></div>
+<section id="compare"><div class="toolbar"><div id="cases" class="tabs"><button>重复窗框</button><button>站牌细字</button><button>人像发丝</button><button>随机颗粒</button><button>彩窗建筑</button><button>山景</button><button>街道路牌</button></div><div id="modes" class="tabs"><button>仅下采样</button><button>加 JPEG 90</button></div></div>
+<div class="panel">
+<div class="source"><div class="line"><b>输入图选点</b><div class="mini" id="display"><button>连线</button><button>分组</button><button>原图</button></div></div>
+<div id="board" tabindex="0" aria-label="低分辨率输入，点击或使用方向键选点"><img loading="lazy" decoding="async" id="lr" alt="128 × 128 输入"><canvas width="1024" height="1024" id="plot"></canvas></div>
+<div class="foot"><span id="legend"></span><span id="xy"></span></div></div>
+<div class="readout"><div class="line"><b>注意力追踪</b><button id="reset">↺ 恢复选点</button></div>
+<div class="group"><div class="foot"><span>网络块</span><strong id="blocklabel"></strong></div><div id="layers" class="mini"><button aria-label="第 1 个网络块">1</button><button aria-label="第 2 个网络块">2</button><button aria-label="第 3 个网络块">3</button><button aria-label="第 4 个网络块">4</button><button aria-label="第 5 个网络块">5</button><button aria-label="第 6 个网络块">6</button><button aria-label="第 7 个网络块">7</button><button aria-label="第 8 个网络块">8</button></div></div>
+<div id="info" aria-live="polite"></div>
+<div class="line cap"><b>权重最高的五个位置</b><span id="total"></span></div><div id="ranks"></div><p id="hint"></p></div>
+<div class="crop"><div class="line"><button class="detail15" id="fromTrace" aria-haspopup="dialog">全屏看选点 ↗</button><div class="mini" id="zoom"><button>2×</button><button>4×</button><button>8×</button></div></div>
+<div class="strips"><figure><div class="cut"><img loading="lazy" decoding="async" alt="Bicubic" class="detail"><i class="ticks"></i></div><figcaption>Bicubic<span id="score0"></span></figcaption></figure><figure><div class="cut"><img loading="lazy" decoding="async" alt="CUST Small" class="detail"><i class="ticks"></i></div><figcaption>CUST Small<span id="score1"></span></figcaption></figure><figure><div class="cut"><img loading="lazy" decoding="async" alt="高清参考 HR" class="detail"><i class="ticks"></i></div><figcaption>高清参考 HR<span id="score2"></span></figcaption></figure></div></div>
+</div><div class="bar"><span id="note"></span><a id="toHero" href="#whole">看此图完整对比 ↑</a></div></section>
+<details class="explain"><summary>这些点和线是怎么得到的？</summary>
+<p>使用官方 Small ×4 的 params 参数，直接读取每个主块中 CUSTAttention.cana 的 softmax 输出。连线的蓝色终点是权重最高的键位置，橙色是查询点。权重按原 softmax 值显示，方法图解的三个示例点在第 4 块使用完整精度，其余读数以 1/65535 为单位取整，条长相对第一名。点击排名中的某一行可以单独定位，重叠和并列值都可能出现。位置不足五个时显示全部有效位置。</p>
+<p>坐标从左上角 (0,0) 开始，属于 128 × 128 的低分辨率网格。分组视图中，白框是点积得分最高的 8 × 8 代表窗口，蓝色是同一 80 × 80 分区内分到该窗口的可见位置。分组后，实际查询还受排序、分块与掩码限制。掩码有效键总数包含补边位置。右侧、下侧反射补边映射回原图，带「镜」标记的键可能与原始键重合。</p>
+<p>展示的是一次前向计算中、门控与输出投影之前的局部注意力。它能说明该分支如何加权，不能单独解释最终像素由谁决定。网络块切换只改变追踪读数，重建图始终是完整模型的输出。本追踪器的数据离线预计算，网页不上传图片。<a href="validation.json">查看逐层验证记录 ↗</a></p></details>
+<div class="depth"><div><div class="kicker">LAYER PROFILE</div><h3>更深的网络块，看得更远吗？</h3><p id="depthtext"></p><p class="small">对当前输入的 16,384 个位置，分别测量它与排名第一的键在低分辨率网格上的直线距离，再求平均。自身计 0，补边映回原图。并列时采用模型导出的首项。</p></div><div class="barside"><div class="between"><strong id="depthname"></strong><span>平均距离 / 像素</span></div><div id="depthbars" class="bars"></div><p class="small">点柱子切换上方的网络块。距离只描述该分支权重最高的位置，不等于整个网络的感受野。</p></div></div><section id="benchmark" aria-labelledby="bm-title">
+<div class="kicker">03　/　STANDARD BENCHMARK　·　×4</div>
+<h2 id="bm-title">Set5 与 Set14 的复现结果</h2>
+<p class="bm-sub">CUST-Small ×4 在 Set5 和 Set14 的 19 张图上，PSNR 和 SSIM 均高于 Bicubic。下表按图等权平均，差值为实测减论文。</p>
+<div class="xLinks"><a href="#urban14">查看 Urban100 的完整结果 ↓</a></div><div class="bm-table" role="table" aria-label="论文与实测对比，每格依次为 PSNR（dB）和 SSIM">
+<div class="bm-row bm-head" role="row"><b role="columnheader">数据集</b><b role="columnheader">Bicubic</b><b role="columnheader"><a href="https://arxiv.org/pdf/2607.11088#page=9">论文表 2 ↗</a></b><b role="columnheader">CUST 实测</b><b role="columnheader">实测 − 论文</b></div>
+</div>
+<div class="bm-meta"><span>PSNR (dB) / SSIM　·　Y 通道　·　裁边 4 px　·　RTX 5070 Ti</span><a href="benchmark/CUST-benchmark.html">查看四组配置与逐图记录 ↗</a></div>
+<div id="benchExplorer">
+<div class="bm-chart">
+<div class="bm-top"><strong>相对 Bicubic 的增益</strong><div class="bm-pills" id="bmMetric"><button data-m="psnr">PSNR</button><button data-m="ssim">SSIM</button></div></div>
+<div class="bm-top bm-filter"><div class="bm-pills" id="bmDataset"><button data-d="all">全部</button><button data-d="Set5">Set5</button><button data-d="Set14">Set14</button></div><span id="bmCount"></span></div>
+<div id="bmBars" aria-label="按增益从大到小选择图像" role="group"></div>
+</div>
+<div class="bm-preview numeric16">
+<div class="bm-top bm-short"><strong>逐图指标</strong><div class="bm-pills" id="bmPicks"><button data-pick="butterfly">蝴蝶</button><button data-pick="ppt3">小字</button><button data-pick="baboon">毛发</button></div></div>
+<div class="bm-name" aria-live="polite"><div><span id="bmSet"></span><b id="bmName"></b></div><strong id="bmGain"></strong></div>
+<div class="bm-top"><span>当前增益排名</span><b id="bRank"></b></div><div id="bTiles"></div><span id="bDim"></span><p class="small">标准集仅展示整图分数。演示图可以在全屏查看器内放大检查。</p><a id="from16" href="#whole">返回演示图 ↑</a> <a class="return12" id="pairReturn" href="#paired" hidden>返回干预配对图 ↓</a>
+</div>
+</div>
+<details class="bm-info"><summary>怎样复现这些数值？查看评测方法、样本来源和下载</summary>
+<p>使用<a href="https://github.com/jwgdmkj/CUST/tree/037bfa9d912a44bfa4b3454276ce1db66150c7ac">作者网络</a>与公开 Small ×4 权重。主表固定 run1 / params，PyTorch 2.10.0+cu128、FP32，关闭 TF32 和 cuDNN 自动调优，单次前向，无自集成。作者论文所用的具体训练快照未确认。差值按论文展示的有限精度计算。</p>
+<p>取 <a href="https://cv.snu.ac.kr/research/EDSR/benchmark.tar">EDSR 基准包</a>中 Set5、Set14 的 ×4 低分辨率配对。参考图从左上对齐到输入宽高的四倍，Bicubic 用相同输入按 MATLAB 风格双三次插值放大。8 位 RGB 图四周各裁 4 像素，转 BT.601 Y，峰值 255，SSIM 使用 11 × 11 高斯窗，σ = 1.5。逐图先计算再求平均。下方 JPEG 实验和网页实时体验独立于本表。</p>
+<p>标准图只提供测量数据，样本请从数据集来源获取。</p>
+<div class="downloads"><a href="benchmark/CUST-summary.csv" download>汇总 CSV ↓</a><a href="benchmark/CUST-images.csv" download>逐图 CSV ↓</a><a href="benchmark/inputs.json">配对校验值 ↗</a></div></details>
+</section>
+<section id="urban14" class="x14" data-local-file>
+<div class="kicker">03B　/　URBAN100　·　×4</div><h2 id="uTitle"></h2><p class="xLead" id="uIntro"></p>
+<div class="xCard">
+<div id="uMeans"></div>
+<div class="xHead"><strong id="uLabel"></strong><div class="xGroup"><button data-uaxis="psnr">PSNR</button><button data-uaxis="ssim">SSIM</button></div></div>
+<div class="xContent">
+<div class="xBars" id="uBars"></div>
+<div class="xLegend" id="uLegend"></div>
+<div class="xRow"><button id="uPrev">←</button><input type="range" id="uSlide" min="1" max="100" step="1" value="1"><button id="uNext">→</button><select id="uPick"></select></div>
+<div id="uDetails" aria-live="polite"></div>
+</div></div>
+<p class="xNote" id="uNote"></p><div class="xLinks"><a href="https://arxiv.org/pdf/2607.11088#page=9" id="uPaper"></a><a href="https://github.com/sanghyun-son/EDSR-PyTorch#how-to-test">EDSR benchmark ↗</a><a href="study14/Urban100.csv" download id="uFile"></a><a href="study14/urban-mean.csv" download id="uAvg"></a></div>
+</section>
+<section id="intervention" aria-labelledby="labHeading">
+<div class="kicker">04　/　ATTENTION INTERVENTIONS</div>
+<h2 id="labHeading">打乱分组，还是抹平权重？</h2>
+<p class="lLead">同时干预八个块，Set14 上均匀权重让 PSNR 平均下降 0.6514 dB，随机分组只下降 0.0277 dB。每张图都如此吗？</p>
+<div class="xLinks"><a href="#sweep14">直接查看八个主块与强度曲线 ↓</a></div><div id="paired">
+<div class="pHead"><div class="pControl"><b>测试图像</b><div><button data-set="Set14">Set14</button><button data-set="Set5">Set5</button><button data-set="Seven">演示七图</button></div></div>
+<div class="pControl"><b>干预范围</b><div><button data-range="all">全部八块</button><button data-range="1">01</button><button data-range="4">04</button><button data-range="8">08</button></div></div></div>
+<div class="pairBody">
+<div class="pPlot">
+<div class="pLegend"><span>ΔPSNR / dB</span><b class="pU">均匀权重</b><b class="pS">随机分组</b></div>
+<div id="pAverage"></div><div id="pAxis" aria-hidden="true"></div>
+<div id="pRows" role="group" aria-label="逐图比较两种干预"></div>
+<p class="pNote">每行是同一张图相对原模型的变化。随机分组取五次平均。点选行查看每次结果。负值表示下降，横轴随筛选范围调整。</p>
+</div>
+<aside class="pAside">
+<div class="pReview" aria-live="polite"><small>均匀权重的 PSNR 更低</small><strong id="pCount"></strong><span id="pVerdict"></span><button id="pException" hidden>查看下一个例外 →</button></div>
+<div id="pDetail">
+<div class="pPhoto"><b id="pDim16"></b><img loading="lazy" decoding="async" id="pCrop" alt="高清参考局部"><div><small id="pSet"></small><h3 id="pName"></h3><span id="pRef16">高清参考局部</span></div></div>
+<div class="pExact"><span class="pU">均匀权重 <b id="pSelU"></b></span><span class="pS">随机分组 <b id="pSelS"></b></span></div><div class="pGap"><span>均匀减随机均值</span><strong id="pGap"></strong></div>
+<div class="pSeedTitle"><b>随机分组的五次结果</b><span>ΔPSNR / dB</span></div><div id="pSeeds"></div>
+<a id="pJump" href="#benchmark"></a>
+</div></aside></div>
+</div>
+<div class="why12"><div><b>为什么差距这么大？</b><p>打乱分组后，模型仍能根据特征给候选位置分配不同权重。均匀化则让每个有效位置贡献相同。区分候选的能力可能有助于保留细边缘。</p></div><div><b>哪些问题还没有答案？</b><p>两种干预强度不同。打乱分组还会改变排序后相邻的位置。这是固定权重下的推理测试，无法据此预测删掉分组再训练的结果。</p></div></div>
+<div id="sweep14" class="x14" data-local-file>
+<div class="kicker">04B　/　BLOCK &amp; STRENGTH</div>
+<h2 id="dTitle"></h2><p class="xLead" id="dIntro"></p>
+<div class="xCard"><div class="xHead"><div class="xGroup"><button data-series="block"></button><button data-series="dose"></button></div><div class="xGroup"><button data-pop="Set14">Set14</button><button data-pop="Set5">Set5</button><button data-pop="Seven"></button></div><div class="xGroup"><button data-measure="0">PSNR</button><button data-measure="1">SSIM</button></div></div>
+<div class="xContent">
+<div class="xTools"><label><span id="dSubset"></span><select id="dSelect"></select></label><div class="xKeys"><b id="dU"></b><b id="dR"></b></div></div>
+<div id="dBound"></div><div id="dPlot"></div><div id="dDetails" aria-live="polite"></div>
+<p id="dReading"></p>
+</div></div>
+<details><summary id="dMethod"></summary><p id="dExplain"></p></details>
+<div class="xLinks"><a href="study14/summary.csv" download id="dFile"></a><a href="study14/all.csv" download id="dRaw"></a><a href="verify_scores.py" download id="dZip"></a></div>
+</div>
+<div id="labVisual"><a class="return12" id="heatReturn" href="#paired" hidden>返回干预配对图 ↑</a><div class="kicker">04C　/　PIXEL ERROR</div><h3>误差集中在哪些细节？</h3><p class="lLead">切到误差热图，看看路牌上的红色字母。这里可对照七张演示图，分数按整图计算。</p></div><div class="lShell">
+<div class="lSettings">
+<div class="lLine"><b>干预方式</b><div class="lTabs"><button data-intervene="uniform">均匀权重</button><button data-intervene="shuffle">随机分组</button></div></div>
+<div class="lLine"><b>作用范围</b><div class="lTabs"><button data-scope="all">全部八块</button><button data-scope="1">01</button><button data-scope="4">04</button><button data-scope="8">08</button></div></div>
+<label class="lLine" id="labSeedWrap" hidden><b>随机种子</b><select id="labSeed"><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></label>
+</div>
+<div class="lCompare">
+<div class="lHead"><div class="lLine"><label for="labScene">七图样本</label><select id="labScene"></select></div>
+<div class="lTabs"><button data-map="0">重建对照</button><button data-map="1">误差热图</button></div></div>
+<div class="lTiles" id="labTiles" tabindex="0" role="group" aria-label="三图同步放大，放大后用方向键或拖动平移">
+<figure><b>原始模型</b><div><img loading="lazy" decoding="async" id="labOrig" alt="原始模型对照"></div><small id="labBaseScore"></small></figure>
+<figure><b id="labVariant"></b><div><img loading="lazy" decoding="async" id="labAlter" alt="干预后的对照"></div><small id="labNewScore"></small></figure>
+<figure><b>高清真值</b><div><img loading="lazy" decoding="async" id="labHR" alt="同一局部的高清真值"></div><small>HR · 512 × 512</small></figure>
+</div>
+<div class="lScale" id="labScale" hidden><span>绝对亮度误差</span><b>0</b><i></i><b>≥32</b></div>
+<div class="lHead lTiny"><span>整图 PSNR (dB) / SSIM</span><div class="lTabs"><button data-lzoom="1">1×</button><button data-lzoom="2">2×</button><button data-lzoom="4">4×</button></div></div>
+<div class="lDelta" aria-live="polite"><span>此图相对原模型</span><b id="labDP"></b><b id="labDS"></b></div>
+</div>
+<aside class="lSide">
+<div class="kicker">CUST ATTENTION</div>
+<h3 id="labOp"></h3><p id="labExplain"></p>
+<div class="lRule"></div><b>七张图的 PSNR 变化</b>
+<p class="lTiny" id="labScopeNote"></p>
+<div id="labList"></div>
+</aside>
+</div>
+<div class="lSummary" id="labSummary">
+<div class="lHead"><h3>哪一层对干预更敏感？</h3>
+<div class="lTabs"><button data-cohort="Seven">演示七图</button><button data-cohort="Set5">Set5</button><button data-cohort="Set14">Set14</button></div></div>
+<p>下图按数据集统计平均 PSNR 变化。随机分组先对每张图的五次运行取平均，再给每张图相同权重。负值表示低于原模型。</p>
+<div id="labGrid"></div><p class="lTiny">点选数值联动上方实验。色条按变化幅度绘制，统一满刻度为 1.1 dB。</p>
+<div class="lBand" aria-live="polite"><span id="labCohort"></span><span>ΔPSNR <b id="lMean"></b></span><span>ΔSSIM <b id="lSSIM"></b></span><span>PSNR 下降 <b id="lLower"></b></span></div>
+<p id="labSpread" class="lTiny" hidden>五次数据集均值的范围　<b id="labRange"></b></p>
+<p class="lFinding">首轮对照只选第 1、4、8 块和全部八块。上方逐块测试补齐了其余五个主块。</p><p>仅在这三个样本集合和本次推理设置下比较，不能由此判断重新训练后哪种设计更好。随机打乱也会改变排序后的邻接关系。</p>
+</div>
+<details class="lDetails"><summary>实验设计、热图刻度与复现记录</summary>
+<p>本项目新增的推理干预，使用公开 params 权重，保持 MEDA、门控、投影和残差路径的计算规则不变。选单块时，其余块按正常方式处理已经改变的特征。选全部时，八个主块都执行同一种干预。</p>
+<p>均匀权重只替换掩码内的 softmax 分布。随机分组在每个补边后的 80 × 80 分区内置换代表窗口编号，保留组大小，随后按原规则排序、掩码和加权。种子 2026 至 2030。原始模型与关闭干预的版本在 26 张图上的浮点输出逐值一致。</p>
+<p>七张演示图沿用无新增 JPEG 的输入和 160 × 160 对齐局部。热图为每个像素与高清参考的 BT.601 Y 绝对差，按统一的 0 至 32 色阶显示，超过上限用同一种橙色。指标对整张 8 位输出裁边 4 像素后计算，SSIM 使用 11 × 11 高斯窗。局部缩放不改变分数。</p>
+<p>每张图有 25 份输出，包含 1 份原模型、4 份均匀权重与 20 份随机分组。配对图展示各图相对原模型的整图 PSNR 变化，随机分组取五个种子的均值。误差热图仅提供七张演示图。</p>
+<div class="downloads"><a download href="lab/metrics.csv">首轮 650 份指标 ↓</a><a download href="lab/summary.csv">首轮 24 组统计 ↓</a></div>
+</details>
+</section>
+<section id="quality"><div class="kicker">05A　/　JPEG STRESS TEST</div><h2>压缩会吃掉多少超分辨率增益？</h2>
+<p>固定同一张 128 × 128 输入，只改变放大前的 JPEG 压缩。选一张图，点击不同档位，看两种方法如何处理同一处细节。</p>
+<div id="cases15"><div><strong>同样是 JPEG 50，为什么一升一降？</strong><small>打开全屏，切换到高清参考，检查字母边缘和山脊纹理。</small></div>
+<button id="fGood" aria-haspopup="dialog"><img loading="lazy" decoding="async" loading="lazy" alt="" src="street-clean-lr.png"><span>街牌<b>+0.828 dB</b></span>↗</button>
+<button id="fLoss" aria-haspopup="dialog"><img loading="lazy" decoding="async" loading="lazy" alt="" src="tetons-clean-lr.png"><span>山景<b>−0.205 dB</b></span>↗</button></div><a class="vAnalysisLink" href="#results">对比均值、中位数和胜率 ↓</a><div class="lab"><div class="graphPane"><div class="between"><label for="scene">测试图像</label><select id="scene"></select></div>
+<div id="qbar" class="tabs"><button>无新增</button><button>Q95</button><button>Q90</button><button>Q75</button><button>Q50</button></div>
+<div id="chart"></div><div class="legend"><span>● 当前图</span><span>┄ 七图平均</span><span>PSNR 增益 / dB</span></div>
+<p id="qsummary" aria-live="polite"></p><button class="detail15" id="fromJpeg" aria-haspopup="dialog">全屏对比这些细节 ↗</button></div>
+<div class="pairs"><figure><img loading="lazy" decoding="async" id="qbc" alt="插值局部"><figcaption>Bicubic <span></span></figcaption></figure><figure><img loading="lazy" decoding="async" id="qsr" alt="CUST 局部"><figcaption>CUST <span></span></figcaption></figure><figure><img loading="lazy" decoding="async" id="qhr" alt="原图局部"><figcaption>HR <span>参考</span></figcaption></figure><p id="region" class="small"></p></div></div>
+<p class="small">横轴为五个离散条件，等间隔排列。无新增表示本次缩小后未再编码，原照片可能已经过压缩。纵轴为 CUST 减去 Bicubic，负值表示插值的亮度 PSNR 更高。</p></section>
+<section id="results"><div class="kicker">05B　/　RESULTS</div>
+<h2>Q50 下均值为正，为什么 7 张里有 5 张落后？</h2>
+<p>切换统计量，点选柱子查看各档分布。增益按 CUST 减去 Bicubic 计算，橙色表示落后。</p><div id="vAnalysis">
+<div class="vAggregate"><div class="vRow"><strong>七图统计</strong><div class="vSegment"><button data-stat="0">均值</button><button data-stat="1">中位数</button><button data-stat="2">胜率</button></div></div>
+<div class="vMeasure" id="vMeasure"></div><div id="vColumns"></div><p id="vDefinition"></p></div>
+<div class="vDist"><div class="vRow"><strong id="vCondition"></strong><small>逐图增益 / dB</small></div><div id="vDots"></div>
+<p class="vFoot">点击样本回看同一压缩条件下的局部。</p></div>
+<div id="vReadout" aria-live="polite"></div></div>
+<p class="vsub">Q50 下，街牌和窗框的增益把均值拉到了零以上。按增益排序后，位于正中间的站牌细字仍落后 0.043 dB。这里只比较这七个样本。</p>
+<div class="matrix"><div class="between"><strong>逐图 PSNR 增益（dB）</strong><a href="quality.csv" download>完整 35 组数据 ↓</a></div><div id="matrix"></div></div>
+<details id="raw"><summary>查看注意力追踪用的 14 组 PSNR 与 SSIM</summary><p class="small">PSNR 以 dB 计，SSIM 无单位，均为越高越好。增益为 CUST 减去 Bicubic，先计算再取整。高亮行对应当前选图，点击行首可查看该组结果。</p>
+<div class="scroll"><table><thead><tr><th>图像与条件</th><th>Bicubic PSNR</th><th>Bicubic SSIM</th><th>CUST PSNR</th><th>CUST SSIM</th><th>PSNR 增益</th></tr></thead><tbody></tbody></table></div>
+</details><details open><summary>怎么测的？</summary><p class="small">每张 RGB 原图 512 × 512，Pillow 13.0.0 双三次降采样至 128 × 128。额外压缩组在低分辨率端各自独立做一次 JPEG 编解码，质量为 95、90、75 或 50，色度采样 4:4:4。追踪模块展示无新增压缩和 Q90 两种条件。两种方法共用同一解码输入，输出 512 × 512，限幅取整至 8 位。各边去掉 4 像素，以 504 × 504 的 BT.601 有限范围浮点 Y 通道计算，峰值 255。SSIM 用 11 × 11 高斯窗，σ = 1.5，有效卷积。RTX 5070 Ti，PyTorch 2.10.0+cu128，FP32，官方 Small ×4 权重的 params 分支，严格匹配。</p></details>
+<p class="small"><b>范围与局限</b>　这些结果只描述七个样本。窗框和站牌是程序绘制的测试图，颗粒由固定种子 2026 生成，代表不可预测的高频变化。人像来自 <a href="https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.astronaut">NASA 公共领域照片 Eileen Collins</a>。Set5 与 Set14 的结果另见<a href="#benchmark">标准复现</a>。本实验未测识字准确率。此表展示预计算结果。</p>
+</section>
+<section id="try"><div class="kicker">06　/　LOCAL INFERENCE</div><h2>用自己的图片试试 ×4</h2>
+<p class="sub">图片只在本机处理。整图模式先将长边限制在 128 px 以内，再放大 4 倍。要查看原始像素，请选“原图局部”。</p>
+<div id="gate16"><strong>从本机载入作者权重</strong>
+<p>本站不分发模型文件。先从作者仓库取得 Small ×4，再选择该文件。浏览器校验文件后只读取参数，不执行文件内容，也不上传图片或权重。</p>
+<div class="tools16"><a href="https://github.com/jwgdmkj/CUST/blob/037bfa9d912a44bfa4b3454276ce1db66150c7ac/experiments/pretrained_model/cust_small_x4.pth" target="_blank" rel="noopener noreferrer">作者权重入口 ↗</a>
+<input type="file" id="pick16" hidden accept=".pth"><button id="get16">选择 .pth 文件</button><button id="forget16" hidden>卸载权重</button></div>
+<p data-local-file id="state16" role="status"></p>
+<small>cust_small_x4.pth · 2,719,995 B · SHA-256 0c7f4fe58b6819e2f1e23b8af293d2bde734f9e7327ec6bf5739f16b41cfab29</small></div><div class="localTool">
+<div class="liveLeft"><input type="file" id="inFile" hidden accept="image/jpeg,image/png,image/webp">
+<button id="dropZone"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 16v3q0 2 2 2h14q2 0 2-2v-3M12 16V3M6 9l6-6 6 6"/></svg><b>选择图片或拖到这里</b><small>JPG、PNG、WebP · 最大 20 MB · 输出长边最多 512 px</small></button>
+<div class="liveLine"><span id="fileName">尚未选择</span><button id="useExample">试用山景样图</button></div>
+<div class="liveLine"><b>输入方式</b><div class="mini" id="fitMode"><button aria-pressed="true">整图</button><button aria-pressed="false">原图局部</button></div></div>
+<div class="liveLine"><b>输入长边上限</b><div class="mini" id="limit"><button aria-pressed="false">80 px</button><button aria-pressed="true">128 px</button></div></div>
+<div id="cropZone" hidden><div id="cropPreview" tabindex="0" role="group" aria-label="点击、拖动或用方向键选择图片区域"><canvas id="cropMap"></canvas></div><div id="cropHint"></div></div>
+<p id="resizeHint">大图会按比例缩小。想看原始像素，请选“原图局部”并在图上定位。</p>
+<div class="liveLine" id="shape"><span>模型输入 <strong id="inputSize">—</strong></span><b>→</b><span>输出 <strong id="outSize">—</strong></span></div>
+<div class="liveLine"><button id="runSR" disabled>开始 ×4 超分辨率</button><button id="resetSR" disabled>清除</button></div>
+<progress hidden id="liveProgress" value="0" max="11"></progress><div id="liveStatus" role="status" aria-live="polite">准备好后点击开始，通常需要几秒。</div>
+</div>
+<div class="liveRight"><div id="liveStage"><div id="liveEmpty"><svg viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="8" width="74" height="54" rx="6"/><path d="M7 51l20-21 18 18 13-13 22 22M53 5v64" stroke-dasharray="4 3"/><circle cx="63" cy="24" r="6"/><path d="M69 66h22m-11-11v22" stroke-width="4"/></svg><b>在这里对比放大效果</b><span>可以先用山景样图体验</span></div>
+<div id="liveSplit" hidden><canvas id="liveSR"></canvas><canvas id="liveBC"></canvas><b id="bcTag">Bicubic</b><b id="srTag" hidden>CUST ×4</b><i hidden id="liveHandle">↔</i><input hidden type="range" min="0" max="100" value="50" id="liveRange" aria-label="拖动对比 Bicubic 与 CUST"></div></div>
+<div class="liveLine"><span id="liveCaption">本地运行 · CPU</span><a hidden id="saveSR" download="cust-x4.png">下载结果 PNG ↓</a></div></div>
+</div>
+<details class="explain"><summary>图片怎样处理？结果与 PyTorch 有何差别？</summary>
+<p>网页使用本地 CPU 后台线程运行 Small ×4 的 8 个主块和两级像素重排，权重来自作者的 params，保留 309,213 个浮点参数。<a href="CUST-LICENSE.txt">原仓库 MIT 许可</a>。浏览器和 PyTorch 的浮点运算与分组排序可能有差异。<a href="browser-check.csv" download>下载九例逐像素对照</a>。</p>
+<p>输入上限为 128 × 128，输出上限为 512 × 512。整图模式按比例缩小大图，原图局部模式取未经缩放的矩形。过短的边会先镜像扩展到 41 像素，模型输出再裁回相应尺寸。透明部分合成白色，动图只处理静态帧。左侧为同一输入的双三次插值。未知高清参考时不计算 PSNR。</p>
+<p>图片留在本机。处理时可以取消或换图。较慢设备可选 80 px。前面的实验使用固定样本。</p></details></section><section id="resources"><div class="kicker">07　/　RESOURCES</div><h2>实验记录与引用</h2><div style="margin:18px 0 26px"><a href="https://arxiv.org/pdf/2607.11088" target="_blank" rel="noopener">Paper PDF ↗</a>　·　<a href="https://github.com/long-xiao/CUST-Studio/blob/main/REPRODUCE.md">Reproduction guide ↗</a>　·　<a href="https://github.com/long-xiao/CUST-Studio/tree/main/docs">Page source ↗</a>
+<details id="film"><summary style="cursor:pointer;padding:16px 0">▶　CUST ×4　 /　Results　·　00:32</summary><video controls playsinline preload="none" style="display:block;width:100%;max-width:960px;margin:auto" aria-label="CUST x4 comparison, benchmarks, interventions, JPEG and inference" src="results.mp4"></video></details></div><div id="note16"><strong>原论文与本次复现</strong><p>公开候选版 · 逐图指标与自带权重</p><p>Jeongsoo Kim · ECCV 2026 · LNCS 17028 · 425–444 · <a href="https://doi.org/10.1007/978-3-032-37624-4_26">DOI ↗</a> · <a href="https://arxiv.org/abs/2607.11088v1">arXiv v1 ↗</a></p><p>本页复现 Small ×4 的推理，在三个标准集上测试 119 张图。七张演示图另做 JPEG 对照，固定权重的干预实验使用其中七图及 Set5、Set14，未重新训练。</p><a href="SOURCES.md">复现实验与来源</a></div>
+<div class="downloads"><a download href="CUST-motion.html">CUST Motion HTML ↓</a><a href="verify_scores.py" download>核验脚本 ↓</a><a href="quality.csv" download>压缩实验 CSV ↓</a><a href="layers.csv" download>跨层统计 CSV ↓</a><a href="validation.json">追踪校验 JSON ↗</a><a href="manifest.json">输入与输出校验值 ↗</a></div>
+<p class="small"><b>实拍图片</b>　<a href="https://commons.wikimedia.org/wiki/File:Old_Hill_Street_Police_Station.jpg">新加坡旧禧街警察局 · Serinchii</a>，原图及本页由此图衍生的裁切、压缩和超分结果均采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。<a href="https://commons.wikimedia.org/wiki/File:TetonsSunrise_crop.jpg">提顿山日出 · Jon Sullivan</a>，公共领域。<a href="https://commons.wikimedia.org/wiki/File:Street_sign_Trafalgar_Square.JPG">伦敦特拉法加广场街牌 · Bert Seghers</a>，CC0，取 1280 像素预览版。三张照片均从维基共享资源取得，先裁切再用 Lanczos 缩至 512 × 512。坐标和文件指纹见校验记录。</p>
+<p class="small">页面设计参考　<a href="https://nerfies.github.io/">Nerfies</a> 的论文信息布局、<a href="https://caiyuanhao1998.github.io/project/Retinexformer/">Retinexformer</a> 的场景对照和 <a href="https://distill.pub/2017/feature-visualization/">Distill</a> 的分层解释。</p>
+<p class="small"><a href="https://dreamfusion3d.github.io/">DreamFusion</a> 启发了从示例进入方法的导览顺序。</p><details><summary>引用原论文 · BibTeX</summary><pre>@inproceedings{kim2026cust,
+  author = {Kim, Jeongsoo},
+  title = {{CUST}: Clustered Unit-Level Similarity Transformer for Lightweight Image Super-Resolution},
+  booktitle = {Computer Vision -- ECCV 2026},
+  series = {Lecture Notes in Computer Science},
+  volume = {17028}, pages = {425--444}, year = {2026},
+  doi = {10.1007/978-3-032-37624-4_26},
+  eprint = {2607.11088}, archivePrefix = {arXiv}
+}</pre></details></section><footer><div><b>原论文　Jeongsoo Kim · ECCV 2026</b><br><a href="https://arxiv.org/abs/2607.11088">CUST: Clustered Unit-level Similarity Transformer for Lightweight Image Super-Resolution ↗</a><br>非官方课程项目 · 特征追踪、退化对照与网页交互为本次复现实验。</div><a href="#top">返回顶部 ↑</a></footer></main>
+<dialog id="viewer15" aria-labelledby="fName" data-local-file>
+<div class="fBar"><strong>CUST <em>×4</em></strong><i></i><span id="fName"></span><span id="fIndex"></span>
+<button id="fLang"></button><button id="fExit" autofocus>×</button></div>
+<div id="fSpace">
+<div id="fPicture">
+<div id="fStage" tabindex="0">
+<div id="fRight"></div><div id="fLeft"></div>
+<div id="fHandle" aria-hidden="true"><span>↔</span></div>
+<div id="fLabels"><b id="fTag"></b><b>CUST ×4</b></div><div id="fWait" role="status"></div>
+</div>
+<div id="fLower"><button id="fPrev">←</button><div id="fStrip"></div><button id="fNext">→</button></div>
+</div>
+<div id="fTools">
+<div class="fSection"><div id="fMode"><button id="fSlideMode"></button><button id="fPairMode"></button></div>
+<div class="fSet"><label for="fBase" id="fAgainst"></label><select id="fBase"><option>Bicubic</option><option>HR</option></select></div>
+<div class="fSet"><label for="fQuality" id="fInput"></label><select id="fQuality"><option></option><option>JPEG 95</option><option>JPEG 90</option><option>JPEG 75</option><option>JPEG 50</option></select></div></div>
+<div class="fSection"><div id="fZoom"><button id="fMinus">−</button><output id="fScale"></output><button id="fPlus">＋</button><button id="fReset"></button></div>
+<div id="fRange"><input type="range" min="0" max="100" value="50" id="fCut"></div></div>
+<div class="fSection" id="fStats"><div id="fDelta"></div><div id="fRead"></div></div>
+<div id="fTrend"><span id="fTrendLabel"></span><div id="fBars"></div></div><div id="fHint"></div><button id="fJump"></button>
+</div></div></dialog><script src="records.js"></script><script src="app.js"></script><script src="study.js"></script><script src="lesson.js"></script><script src="engine.js"></script><script src="example.js"></script><script src="live.js"></script><script src="standard.js"></script><script src="v10.js"></script><script src="lab/lab.js"></script><script src="twelve.js"></script><script src="study14/figures.js"></script><script src="viewer.js"></script><script src="locale.js"></script></body></html>

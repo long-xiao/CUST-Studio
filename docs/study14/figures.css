@@ -1,0 +1,67 @@
+.x14{--ink14:#0d1d38;--teal14:#72eed6;--blue14:#214ef0;--rule14:#d0ddee;scroll-margin-top:80px}
+#sweep14{padding:40px 0 28px;border-bottom:1px solid var(--rule14)}
+#urban14,#sweep14{min-width:0}
+.x14 .xLead{max-width:990px;font-size:16px;color:#465c79;line-height:1.8}
+.xCard{border:1px solid var(--rule14);border-radius:15px;overflow:hidden;background:#fff;margin-top:22px}
+#uMeans,#uDetails,#dDetails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink14);color:white;padding:22px 0}
+#uMeans>div,#uDetails>div,#dDetails>div{display:flex;flex-direction:column;gap:4px;padding:0 1.8vw;border-left:1px solid #344967}
+#uMeans>div:first-child,#uDetails>div:first-child,#dDetails>div:first-child{border-left:0}
+#uMeans b,#dDetails b,#uDetails b{font:700 clamp(16px,1.5vw,22px)/1.4 Consolas,monospace;letter-spacing:-.035em}
+#uMeans b{font-size:clamp(15px,1.38vw,20px);letter-spacing:-.055em}
+#uMeans>div:nth-child(2) b,#uMeans>div:last-child b{color:var(--teal14)}
+.xCard span{font-size:14px}.xCard small{font-size:12px}
+#uMeans span,#uMeans small{color:#cbdaf2}
+.xHead,.xRow,.xTools,.xGroup,.xLinks,#uLegend,.xKeys{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.xHead{padding:14px 24px;background:#f3f7ff;border-bottom:1px solid var(--rule14)}
+.xGroup{background:#e0e9fa;border-radius:9px;gap:2px;padding:3px}
+.xGroup button{font:600 14px Arial,"Microsoft YaHei",sans-serif;min-height:36px;padding:6px 14px;border-radius:6px}
+.xGroup button[aria-pressed=true]{color:white;background:var(--blue14)}
+.xContent{padding:24px}
+#uBars{width:100%;height:210px;display:flex;gap:0;background:repeating-linear-gradient(0deg,#e8effa 0 1px,transparent 1px 25%)}
+#uBars button{width:1%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+#uBars button:after{content:"";width:81%;height:var(--bar);background:#3261ea;border-radius:2px 2px 0 0}
+#uBars button:hover,#uBars button:focus,#uBars button[aria-pressed=true]{background:#ffeadf}
+#uBars button[aria-pressed=true]:after,#uBars button:hover:after{background:#ee622b;width:100%}
+#uLegend{color:#506789;margin:9px 0 16px}#uLegend span,#uLegend b{font:13px Consolas,"Microsoft YaHei",monospace}
+.xRow{flex-wrap:nowrap;margin:10px 0 20px}
+.xRow button{background:#e5edfe;color:#153ebe;min-width:37px;height:36px;border-radius:8px;font-size:18px}
+.xRow button:disabled{opacity:.45}
+.xRow input{min-width:38px;flex:1;accent-color:#214ef0}
+.x14 select{background:white;border:1px solid #b7cae6;border-radius:7px;padding:7px 10px;color:#1a355a;font-size:14px;max-width:100%}
+#uDetails,#dDetails{border-radius:10px;background:#f1f5fd;color:#153051;padding:17px 0;align-items:start}
+#uDetails>div,#dDetails>div{border-left-color:var(--rule14)}
+#uDetails b,#dDetails b{font-size:clamp(19px,1.8vw,26px)}
+#dDetails>div:nth-child(2) b,#dU{color:#b74621}
+#dDetails>div:nth-child(3) b,#dR,#uDetails>div:last-child b{color:#1a48d8}
+.xKeys{gap:18px;font-size:14px}#dU:before{content:'●  '}#dR:before{content:'◆  '}
+.xTools label{display:flex;align-items:center;gap:12px}
+#dPlot{max-width:830px;position:relative;margin:8px auto 12px;aspect-ratio:746/275}
+#dPlot svg{display:block;width:100%;height:100%}
+#dPlot button{position:absolute;inset-block:0;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center}
+#dPlot button span{border-radius:6px;color:#173457;font-weight:600;padding:3px 9px;font-family:Consolas,monospace}
+#dPlot button[aria-pressed=true] span{background:#214df4;color:white}
+#dPlot button:hover{background:#2b55d20a}
+#dPlot button:focus-visible{outline-offset:-2px}
+#dReading,.xNote,.x14 details p{margin-top:14px;color:#48617b;font-size:14px;line-height:1.8}
+.xLinks{justify-content:flex-start;gap:8px 24px;margin-top:15px;font-size:14px;font-weight:600}
+.x14 details{margin-top:16px;color:#233d63;font-size:15px}
+.x14 summary{font-weight:bold;cursor:pointer}
+@media(max-width:1040px){#uMeans>div{padding:0 10px}#uMeans b{font-size:14px}}
+@media(max-width:880px){#uMeans{grid-template-columns:1fr 1fr;gap:16px 0}#uMeans>div{padding:0 16px}#uMeans>div:nth-child(3){border:0}#uMeans b{font-size:18px}.xGroup button{font-size:13px;padding:5px 10px}.xHead,.xContent{padding:16px}}
+@media(max-width:680px){.xHead{align-items:flex-start;gap:9px}.xGroup button{padding:5px 8px;font-size:12px;min-height:33px}.xHead,.xContent{padding:13px}#uBars{height:152px}#uLegend b{display:none}
+#uDetails,#dDetails{grid-template-columns:1fr 1fr;gap:15px 0}#uDetails>div,#dDetails>div,#uMeans>div{padding:0 12px}#uDetails>div:nth-child(3),#dDetails>div:nth-child(3){border:0}
+#uMeans b{font-size:clamp(13px,3.45vw,18px)}#uMeans span,#uMeans small{font-size:12px}
+.xTools,.xKeys{font-size:13px;gap:9px}.x14 .xLead{font-size:14px}
+#dPlot{min-height:176px}#dPlot button span{font-size:12px;padding:4px 6px}#dPlot svg{height:150px}
+.xRow{gap:6px}.xRow input{width:60px}.xRow button{min-width:30px}.x14 select{padding:7px}
+}
+@media(max-width:395px){#uMeans>div{padding:0 7px}#uMeans b{font-size:12px;letter-spacing:-.07em}#uDetails b,#dDetails b{font-size:17px}.xCard span{font-size:12px}.xHead,.xContent{padding:11px}.xHead strong{font-size:14px}#uLegend span{font-size:11px}}
+
+#dBound{font:13px Consolas,monospace;text-align:center;color:#526686;margin:14px 0 4px}
+#uDetails>div,#dDetails>div,#uMeans>div{min-width:0}
+@media(min-width:1600px){#uMeans>div,#dDetails>div,#uDetails>div{padding:0 22px}}
+@media(max-width:680px){#dPlot{aspect-ratio:unset;height:180px}#dPlot svg{height:170px}}
+
+#urban14,#sweep14{scroll-margin-top:6px;padding-top:34px}
+@media(max-width:680px){#urban14,#sweep14{scroll-margin-top:4px;padding-top:27px}}
+

@@ -1,0 +1,128 @@
+[data-away],#progress15, #subnav[hidden]{display:none!important}
+html.routing main>:not(#whole):not(footer){display:none!important}
+html{scroll-behavior:auto;scroll-padding-top:84px}
+body>nav{gap:clamp(12px,1.7vw,27px);height:70px;justify-content:space-between;isolation:isolate}
+body>nav .brand{flex:none}
+body>nav .brand small{display:none}
+#chapters{position:relative;display:flex;gap:clamp(14px,1.55vw,26px);align-items:stretch;min-width:0;scrollbar-width:none}
+#chapters::-webkit-scrollbar{display:none}
+#chapters a{display:flex;align-items:center;height:46px;font-size:14px;font-weight:550;color:#45546b;white-space:nowrap;border-bottom:3px solid transparent}
+#chapters a:hover,#chapters a[aria-current],#vDrawer a[aria-current]{color:#143ed1;text-decoration:none}
+#chapters a[aria-current]{border-color:#194bec;box-shadow:none;font-weight:700}
+body>nav .external{flex:none}
+body>nav .external a[aria-current]{background:#123dbd;color:white}
+#subnav{display:flex;align-items:center;gap:4px;margin:22px 0 0;padding:4px;background:#eef2f8;border-radius:10px;width:max-content;max-width:100%;flex-wrap:wrap}
+#subnav a{font-size:14px;line-height:1.3;font-weight:600;color:#485a78;padding:9px 18px;border-radius:7px;text-decoration:none}
+#subnav a:hover{color:#174ed0}
+#subnav a[aria-current]{background:white;color:#163fca;box-shadow:0 1px 4px #1e3b721a}
+#top>:is(section,.sectiontitle),#top #sweep14{padding-top:28px;margin-top:0;border-top:0}
+#top>#compare{padding-top:14px}
+#top #sweep14{padding-top:0}
+#top #labVisual{margin-top:0;padding-top:0}
+#top #metric22{margin-top:0}
+#top .kicker{display:none}
+#top>#intervention,#top>#method,#top>#results{padding-bottom:22px}
+#top #worked{font-size:17px;line-height:1.7;margin-top:0}
+#top footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #dce4f1;margin:26px 0 0;padding:18px 0;font-size:13px;line-height:1.55;color:#536481;flex-wrap:wrap}
+#top footer a{color:#1744b9}
+html[data-page="whole"] #top footer{margin-top:0;border:0}
+html[data-page="whole"] #toStart{display:none}
+#top footer>div{display:flex;gap:6px 19px;flex-wrap:wrap}
+#whole .paper .lead{max-width:33em}
+#whole .credit{letter-spacing:0}
+#whole .paper h2{letter-spacing:0}
+#whole .actions #startTour{border:0}
+#top [tabindex="-1"]:focus{outline:none}
+#top .links23 a{white-space:normal}
+#top .m13note{margin-bottom:0}
+@media(max-width:1120px){
+ #chapters{gap:14px}#chapters a{font-size:13px}
+ body>nav{gap:10px}
+ body>nav .external{gap:8px}
+}
+@media(max-width:1024px){
+ body>nav{display:grid;grid-template-columns:1fr auto;grid-template-rows:48px 39px;gap:0;height:87px;padding:0;box-sizing:border-box}
+ body>nav .external{grid-column:2;grid-row:1}
+ #chapters{grid-column:1/-1;grid-row:2;gap:22px;overflow-x:auto;overscroll-behavior-inline:contain;align-self:stretch;justify-content:safe center}
+ #chapters a{height:39px;font-size:14px;box-sizing:border-box}
+ #vMenu{display:grid;place-items:center}
+ #vDrawer{max-height:calc(100dvh - 90px)}
+ html{scroll-padding-top:96px}
+ #subnav{margin-top:17px}
+ #top>:is(section,.sectiontitle){padding-top:20px}
+}
+@media(max-width:600px){
+ #chapters{gap:18px}
+ #chapters a{font-size:13px}
+ body>nav .brand{font-size:19px}
+ #subnav a{font-size:13px;padding:8px 10px}
+ #top footer{font-size:12px}
+ #top footer>div{gap:5px 13px}
+ #top #worked{font-size:15px}
+ #whole .paper h2{font-size:21px}
+ #top .sectiontitle h2,#top section>h2{font-size:24px}
+}
+@media(max-width:360px){
+ #subnav a{font-size:12px;padding-inline:6px}
+ body>nav .external{gap:3px}
+}
+
+body>nav .brand{justify-self:start;justify-content:flex-start;gap:8px;width:max-content}
+body>nav{border-bottom:1px solid #e4eaf4}
+#chapters small{display:none}
+#facts23 span{white-space:normal}
+#top .subnav{margin-bottom:0}
+#top #method,#top #intervention{border-top:0}
+#top footer{justify-content:space-between}
+@media(max-width:680px){
+ html:lang(zh) #chapters{gap:0;justify-content:space-between}
+ html:lang(zh) #chapters a span{display:none}
+ html:lang(zh) #chapters small{display:block;font-size:clamp(12px,3.4vw,14px)}
+ html:lang(zh) #facts23 a{font-size:12px}
+ html:lang(zh) #facts23 span:after{display:none}
+ #whole .paper h2{margin-top:12px}
+ #whole .papername{font-size:15px}
+ #whole .credit{font-size:11px}
+}
+@media(max-width:375px){
+ html:lang(zh) #facts23 a{font-size:11px}
+ html:lang(zh) #facts23 a+a{padding-left:6px}
+}
+
+@media(max-width:680px){
+ html:lang(en) body>nav{height:118px;grid-template-rows:48px 70px}
+ html:lang(en) #chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:35px 35px;gap:0 2px;overflow:visible}
+ html:lang(en) #chapters a{justify-content:center;font-size:clamp(11px,3vw,13px);line-height:1.1;height:35px}
+ html:lang(en) #chapters a span{display:none}
+ html:lang(en) #chapters small{display:block;font-size:inherit}
+ html:lang(en) #vDrawer{max-height:calc(100dvh - 118px)}
+ html:lang(en){scroll-padding-top:128px}
+}
+#chapters a span,#chapters a small {font-weight:inherit}
+#top>#resources .links23 a,#top footer a{text-underline-offset:3px}
+
+/* Keep model setup secondary to the image controls. */
+#try #gate16{padding:10px 18px;background:#f5f8fc;border:1px solid #d9e3f0;margin:18px 0 22px;border-radius:12px}
+.modelRow25{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+#gate16 .modelRow25 strong{font:700 15px system-ui,sans-serif}
+#gate16 #state16{flex:1 1 220px;line-height:1.5;font-size:14px;margin:0}
+#gate16 #state16:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:100%;margin:0 8px 2px 0}
+#gate16 #state16[data-phase="ready"]{color:#006d56}
+#gate16 #state16:is([data-phase="bad"],[data-phase="crypto"],[data-phase="offline"],[data-phase="clearFailed"]){color:#a53823}
+#gate16 #manage25{background:none;border:0;padding:0;margin:0;min-width:0}
+#gate16 #manage25[open]{flex-basis:100%}
+#gate16 #manage25 summary{cursor:pointer;color:#214cc4;font:600 14px/38px system-ui,sans-serif;padding:0}
+#gate16 #manage25[open] summary{border-top:1px solid #d9e3f0}
+#gate16 .modelInfo25{padding:0 0 6px}
+#gate16 button:disabled{opacity:.6}
+@media(max-width:680px){
+ #try #gate16{padding:12px 14px;margin:12px 0 16px}
+ .modelRow25{gap:6px 10px}
+ #gate16 .modelRow25 strong{font-size:14px}
+ #gate16 #state16{order:1;flex-basis:100%;font-size:13px}
+ #gate16 #manage25{margin-left:auto}
+ #gate16 #manage25[open]{order:3}
+ #gate16 #manage25 summary{line-height:32px}
+ #gate16 #retry25{order:2}
+ #gate16 .tools16{gap:8px}
+}

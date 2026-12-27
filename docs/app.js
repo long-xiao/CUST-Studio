@@ -10,7 +10,7 @@ const sign=v=>(v<0?'−':'+')+Math.abs(v).toFixed(3);
 scores.forEach((r,j)=>{
  const tr=$('tbody').insertRow();
  [labels[j>>1]+(j%2?' / JPEG 90':' / 仅下采样'),r[2].toFixed(3),r[3].toFixed(5),r[4].toFixed(3),r[5].toFixed(5),sign(r[6])].forEach((v,k)=>{
- const c=tr.insertCell();if(k===0){const b=document.createElement('button');b.textContent=v;b.onclick=()=>{m=j%2;choose(j>>1);$('#compare').scrollIntoView()};c.append(b)}else c.textContent=v;c.dataset.name=all('th')[k].textContent;if(k===5&&r[6]<0)c.className='neg';
+ const c=tr.insertCell();if(k===0){const b=document.createElement('button');b.textContent=v;b.onclick=()=>{m=j%2;choose(j>>1);window.openChapter('compare')};c.append(b)}else c.textContent=v;c.dataset.name=all('th')[k].textContent;if(k===5&&r[6]<0)c.className='neg';
  });
 });
 function pressed(id,n){all('#'+id+' button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)))}

@@ -82,7 +82,7 @@ el('fromTrace').onclick=e=>open(e.currentTarget,i,m?2:0,z,(x+.5)/128,(y+.5)/128)
 el('fromJpeg').onclick=e=>open(e.currentTarget,photo,quality,3.2,...centers[photo]);
 el('fExit').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{seq++;pointers.clear();document.documentElement.classList.remove('view15');if(back)back.focus({preventScroll:true})});
-el('fJump').onclick=()=>{photo=id;quality=lev;chart();back=null;dlg.close();requestAnimationFrame(()=>{el('quality').scrollIntoView();el('scene').focus({preventScroll:true})})};
+el('fJump').onclick=()=>{photo=id;quality=lev;chart();back=null;dlg.close();requestAnimationFrame(()=>{window.openChapter('quality');el('scene').focus({preventScroll:true})})};
 el('fLang').onclick=()=>el('langSwitch').click();
 new MutationObserver(()=>{describe()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 el('fQuality').onchange=e=>{lev=e.target.selectedIndex;refresh()};

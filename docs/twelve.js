@@ -22,16 +22,16 @@ function details(){
  get('pSeeds').innerHTML=r.seeds.map((v,i)=>'<span><small>'+(2026+i)+'</small><b>'+signed(v)+'</b></span>').join('');
  const jump=get('pJump');
  jump.href=seven?'#labVisual':'#benchmark';
- jump.textContent=seven?'查看该图的干预热图 ↓':'查看该图的基准对比 ↑';
+ jump.textContent=seven?'查看误差热图':'查看基准对照';
 }
 get('pJump').onclick=e=>{
  e.preventDefault();
  if(ds==='Seven'){
   click('[data-lcase="'+selected+'"]');click('[data-scope="'+block+'"]');click('[data-intervene="uniform"]');click('[data-map="1"]');click('[data-lzoom="1"]');
-  get('heatReturn').hidden=false;get('labVisual').scrollIntoView();
+  get('heatReturn').hidden=false;window.openChapter('labVisual');
  }else{
   click('[data-d="'+ds+'"]');click('[data-case-id="'+selected+'"]');
-  get('pairReturn').hidden=false;document.querySelector('.bm-preview').scrollIntoView();
+  get('pairReturn').hidden=false;window.openChapter('benchExplorer',{target:document.querySelector('.bm-preview')});
  }
 };
 function draw(){
@@ -78,13 +78,13 @@ for(const b of qa('[data-range]'))b.onclick=()=>{block=b.dataset.range;draw()};
 draw();
 const tour=get('tour'),start=get('startTour');
 const stops=[
- ['architecture','点选主块，看看空间尺寸在哪里变成四倍。'],
+ ['architecture','查看两次上采样前后的尺寸。'],
  ['method','播放动画，比较 A 和 B 的有效槽位。'],
- ['trace','点一处边缘，在第 1、4、8 块之间切换。'],
- ['benchmark','对照论文表 2，看看两行的 PSNR 差距。'],
- ['intervention','对照两种干预。切到第 1 块，结论还一致吗？'],
- ['labVisual','切到路牌的误差热图，看看红色字母的轮廓。'],
- ['try','选择自己的图片，运行原始模型。']
+ ['trace','选择位置，比较第 1、4、8 块的连线。'],
+ ['benchmark','对照论文表 2 与实测 PSNR。'],
+ ['intervention','保留候选位置，消除权重差异。可切换主块比较降幅。'],
+ ['labVisual','街牌热图中，红色字母的轮廓误差最直观。'],
+ ['try','模型自动载入，图片只在本机处理。']
 ];
 let step=0;
 function visit(n){
@@ -94,20 +94,13 @@ function visit(n){
  put('tourTip',stops[n][1]);get('tourPrev').disabled=n===0;
  put('tourNext',n===stops.length-1?'完成':'下一站 →');
  get('tourProgress').style.width=(n+1)*100/stops.length+'%';
- const target=get(stops[n][0]);target.setAttribute('tabindex','-1');if(n===0)get('tourNext').focus({preventScroll:true});target.scrollIntoView();
+ const target=get(stops[n][0]);target.setAttribute('tabindex','-1');if(n===0)get('tourNext').focus({preventScroll:true});window.openChapter(stops[n][0],{tour:true});
 }
 function exit(){tour.hidden=true}
-start.onclick=()=>visit(0);
+start.onclick=e=>{e.preventDefault();visit(0)};
 get('tourPrev').onclick=()=>{if(step>0)visit(step-1)};
 get('tourNext').onclick=()=>step===stops.length-1?exit():visit(step+1);
 get('tourExit').onclick=exit;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')exit()});
 document.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))exit()});
-const links=qa('nav .links a');
-function point(){
- let active=null;for(const a of links)if(get(a.hash.slice(1)).getBoundingClientRect().top<=140)active=a;
- if(get('try').getBoundingClientRect().top<=140&&get('resources').getBoundingClientRect().top>140)active=null;
- for(const a of links)if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
-}
-window.addEventListener('scroll',point,{passive:true});point();
 })();

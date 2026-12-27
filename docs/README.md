@@ -6,17 +6,17 @@
 
 ## 本地查看 / Run locally
 
-完整解压，双击 index.html，在 Chrome 或 Edge 使用。顶部 EN / 中文 一键切换。首页拖动滑杆，试试「全屏对比」。选一个注意力点或 JPEG 档位进入查看器。方向键调分界，WASD 平移，方括号换图，加减键缩放，Esc 返回。
+完整解压，双击 index.html，在 Chrome 或 Edge 使用。从顶部标签进入各章，浏览器前进、后退可切换章节。点击 EN / 中文切换语言。首页拖动滑杆，试试「全屏对比」。选一个注意力点或 JPEG 档位进入查看器。方向键调分界，WASD 平移，方括号换图，加减键缩放，Esc 返回。
 
-Open index.html with the rest of the directory intact. No build system or server is required. Try the full-screen viewer, recorded attention replay, layer explorer and the three benchmark summaries. The performance numbers are from the course reproduction. Precomputed results remain available without a checkpoint.
+Open index.html with the rest of the directory intact. Use the top navigation to switch chapters. No build system or server is required. Try the full-screen viewer, recorded attention replay, layer explorer and the three benchmark summaries. The performance numbers are from the course reproduction. Precomputed results remain available without a checkpoint.
 
 ## 可选实时推理 / Optional in-browser inference
 
-1. 在原作者的 [Small ×4 文件页](https://github.com/jwgdmkj/CUST/blob/037bfa9d912a44bfa4b3454276ce1db66150c7ac/experiments/pretrained_model/cust_small_x4.pth) 按原站条款取得原始文件。使用 Download raw file，勿保存 HTML。
-2. 在「用自己的图片试试」中点击「选择 .pth 文件」。选择 2,719,995 字节的官方权重。校验通过后选择本机照片或点山景样图，运行超分。
-3. 用滑杆比较结果。可以导出 PNG、清除输入或卸载权重。刷新后需重新选择。此版本不分发权重，不包含标准数据集图像或裁片。
+1. 进入[本地超分](index.html#try)，选择照片或山景样图。首次使用时浏览器直接从[作者仓库](https://github.com/jwgdmkj/CUST/blob/037bfa9d912a44bfa4b3454276ce1db66150c7ac/experiments/pretrained_model/cust_small_x4.pth)下载 2,719,995 字节。校验通过后点击开始，拖动滑杆比较结果或保存 PNG。输入长边限制为 128 像素，输出最长 512 像素。
+2. 相同浏览器配置和来源下，刷新后自动读取 IndexedDB 中的模型，并重新核对文件和参数。缓存有效且网页文件可用时，不需要联网。浏览器清理数据、无痕模式、换站点或更换设备可能需要重新下载。
+3. 点「模型与缓存」可清除模型并停用自动加载，或导入官方 .pth 文件。若网络受限，可在作者页面点击 Download raw file 获取文件。浏览器不支持持久化时仍可在本次访问中运行。网页不上传照片。
 
-Choose the exact upstream checkpoint in the local inference section, then a picture or the sample. The browser checks the file and the resulting 309,213 float parameters before using a local CPU worker. See [SOURCES.md](SOURCES.md) for the SHA-256, privacy details, versions and license notices. Benchmark images and checkpoint weights are not bundled.
+Open Local inference to fetch the official model from its pinned upstream revision. A verified copy is kept in IndexedDB when available. The browser verifies the file and its extracted parameters on every load. Use Model & cache to disable automatic loading, clear the copy or import the official file. Photos are processed in memory. See [SOURCES.md](SOURCES.md). This folder includes neither model weights nor benchmark images.
 
 ## 本地校验 / Verification
 

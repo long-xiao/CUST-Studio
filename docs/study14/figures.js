@@ -18,7 +18,7 @@ function pick(k){
 function urbanChart(){
  mark('data-uaxis',u);
  const m=urban.mean,r=order(),mx=diff(r[0]),d=u==='psnr'?3:5;
- put('uTitle',T('城市图像放大四倍，提升多少？','What does 4× super-resolution add on Urban100?'));
+ put('uTitle',T('Urban100 复现结果','Urban100 results'));
  put('uIntro',T('在 Urban100 的 100 张图上，CUST 的 PSNR 和 SSIM 都超过了双三次插值。平均 PSNR 高出 '+(m.psnr-m.bc_psnr).toFixed(3)+' dB，但每张图的增益差别很大。','CUST beats bicubic on both metrics for all 100 Urban100 images. The mean PSNR gain is '+(m.psnr-m.bc_psnr).toFixed(3)+' dB, with wide variation across images.'));
  const pair=(a,b)=>a.toFixed(4)+' / '+b.toFixed(7);
  $('uMeans').innerHTML=val('Bicubic',pair(m.bc_psnr,m.bc_ssim),'PSNR / SSIM')+val(T('CUST 实测','CUST measured'),pair(m.psnr,m.ssim),'Small ×4 · FP32')+val(T('原论文表 2','Paper · Table 2'),'26.60 / 0.7995','Small ×4')+val(T('实测减论文','Measured − paper'),sign(m.psnr-26.60,5)+' / '+sign(m.ssim-.7995,7),T('按图等权平均','Equal image weights'));
@@ -47,7 +47,7 @@ function sweep(){
  const dose=at==='dose',n=dose?5:8,allcases=Object.keys(dataset()),cases=one==='all'?allcases:[one],digits=metric?6:4;
  mark('data-series',at);mark('data-pop',ds);mark('data-measure',metric);
  q('[data-series=block]').textContent=T('逐块干预','One block');q('[data-series=dose]').textContent=T('全层强度','All-block strength');q('[data-pop=Seven]').textContent=T('演示七图','7 examples');
- put('dTitle',dose?T('八块一起改，强度有多大影响？','What happens as all eight blocks change?'):T('逐块测试，哪一块最敏感？','Which block is most sensitive?'));
+ put('dTitle',dose?T('全层干预强度与重建质量','Intervention strength across all eight blocks'):T('各主块对干预的敏感性','Sensitivity by block'));
  put('dSubset',T('查看','Show'));put('dU',T('均匀权重','Uniform'));put('dR',T('随机分组','Shuffled'));
  put('dIntro',dose?T('同时改变八个主块。0% 是原模型，100% 是完整干预。切换样本，检查增大强度是否总会降低画质。','Change all eight blocks together. At 0% the original model is intact. At 100% the intervention is complete. Check whether stronger changes always reduce quality.'):T('一次只改一个主块，其余七块保持原来的计算规则。点选主块，比较两种干预相对原模型的变化。','Change one block at a time. The other seven follow the original computation. Select a block to compare each intervention with the unmodified model.'));
  const options=$('dSelect');options.setAttribute('aria-label',T('选择样本或数据集均值','Select sample or mean'));options.replaceChildren(new Option(T('数据集均值','Dataset mean'),'all'));for(const c of allcases)options.add(new Option(names[c]?T(...names[c]):c,c));options.value=one;
@@ -81,7 +81,7 @@ function sweep(){
  const desc=(list)=>list.slice(1).every((v,j)=>v<=list[j]);
  const finding=dose?(desc(seq[0])?T('均匀权重曲线随强度增大逐步下降。','The uniform curve is nonincreasing with strength.'):T('均匀权重的变化并非单调下降。','The uniform curve is not monotonically decreasing.')):T('均匀权重下，第 '+(target+1)+' 块的变化值最低。','Under uniform weighting, block '+(target+1)+' has the lowest change.');
  put('dReading',finding+' '+T('纵轴为相对原模型的变化，向下表示变差。两条线共用刻度，切换条件后刻度重算。','The vertical axis shows change from the original. Down is worse. The two series share a scale that resets with each selection.'));
- put('dMethod',T('怎样定义强度？如何读这组数据？','How are strengths and averages defined?'));
+ put('dMethod',T('强度定义与统计方法','How are strengths and averages defined?'));
  put('dExplain',T('均匀权重以给定比例把原 softmax 分布混合到掩码内的均匀分布。随机分组按比例选中分区里的位置，仅在其中置换编号，保留组大小。入选不保证编号改变。两种百分比含义不同。每图先平均 2026–2030 五个随机种子，再对图像等权平均。这里复用了初始实验的 650 份输出，补测 1,248 份，来自同一批 26 张图，未包含 Urban100，也没有重新训练。','Uniform weighting mixes the original softmax with the uniform distribution over valid keys. Shuffling permutes IDs among a selected fraction of positions in each region. Group sizes stay fixed and some selected IDs may stay unchanged. The percentages represent different operations. Average five shuffle seeds per image, then weight images equally. We reuse 650 outputs and add 1,248 on the same 26 images. Urban100 is separate. No retraining.'));
  put('dFile',T('72 组结果 ↓','72 summaries ↓'));put('dRaw',T('1,898 份逐图数据 ↓','1,898 rows ↓'));put('dZip',T('核验脚本 ↓','Verify scores ↓'))
 }

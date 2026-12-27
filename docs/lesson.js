@@ -30,7 +30,7 @@ function lesson(){
  const valid=new Set(keys.map(k=>k[3]));
  const rank=keys.slice(0,5);
  const tag=index=>'<span class="tag">'+String(index).padStart(2,'0')+'</span>';
- const titles=['先给这个点找一个代表','同组的位置，哪些能参与？','权重最高的点在哪里？','重建的边缘有多准？'];
+ const titles=['先给这个点找一个代表','同组位置的筛选','权重最高的五个位置','重建边缘与参考图'];
  const text=[
  '把这个分区切成 100 个小窗，每个小窗内的特征取平均。橙点与这些平均特征逐一做点积，得分最高的是 '+id+' 号窗口。白框标出它的位置。',
  '分区内有 '+group.length+' 个位置选中了 '+id+' 号窗口（含橙点）。按编号排序后，模型只看当前块及两侧的 128 个候选位置，再屏蔽不同组和无效位置，最后留下 '+keys.length+' 个。',

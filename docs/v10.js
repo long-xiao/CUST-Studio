@@ -9,11 +9,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden){exp
 document.addEventListener('focusin',e=>{if(!drawer.contains(e.target)&&!menu.contains(e.target))expand(false)});
 matchMedia('(max-width:960px)').addEventListener('change',()=>expand(false));
 const stage=[
-['01 / RGB • 128 × 128 × 3','保留一份原始输入','同一张低分辨率 RGB 图走两条路径。主路径学习细节，另一条路径用双线性插值生成 512 × 512 的底图，在输出端相加。','#try','用自己的图片试试 ↘'],
-['02 / CONV 3 × 3 • 3 → 30','先提取边缘和纹理','第一层卷积把每个位置的 3 个颜色值映射到 30 个特征通道，宽高不变。这份特征还绕过 8 个主块，和第 8 块的输出相加。','#method','看看特征如何分组 ↘'],
-['03 / CUST → MEDA → CONV + SKIP','相似区域如何交换信息？','每个主块先按特征相似性分组并计算注意力，随后 MEDA 在重叠图块内继续处理。3 × 3 卷积后的结果与该块输入相加。选择主块编号，查看对应的 MEDA 图块尺寸。','#method','分四步看分组与权重 ↘'],
-['04 / PIXEL SHUFFLE ×2 → ×2','把通道重新排列到空间','每一级先把 30 个通道扩展到 120 个，再通过像素重排恢复为 30 个通道，宽高各翻倍，随后使用 LeakyReLU。连续两级把 128 × 128 变成 512 × 512。','#try','查看输入输出尺寸 ↘'],
-['05 / RGB RESIDUAL + BILINEAR','把学到的细节加回底图','最后的 3 × 3 卷积把 30 个通道转换为 RGB 残差，再与双线性插值底图相加。实验中的 Bicubic 是另算的双三次插值对照。','#benchmark','查看与 Bicubic 的对照 ↘']
+['01 / RGB • 128 × 128 × 3','保留一份原始输入','同一张低分辨率 RGB 图走两条路径。主路径学习细节，另一条路径用双线性插值生成 512 × 512 的底图，在输出端相加。','#try','本地超分'],
+['02 / CONV 3 × 3 • 3 → 30','先提取边缘和纹理','第一层卷积把每个位置的 3 个颜色值映射到 30 个特征通道，宽高不变。这份特征还绕过 8 个主块，和第 8 块的输出相加。','#method','特征分组动画'],
+['03 / CUST → MEDA → CONV + SKIP','相似区域的特征交换','每个主块先按特征相似性分组并计算注意力，随后 MEDA 在重叠图块内继续处理。3 × 3 卷积后的结果与该块输入相加。选择主块编号，查看对应的 MEDA 图块尺寸。','#worked','单点分组与加权'],
+['04 / PIXEL SHUFFLE ×2 → ×2','把通道重新排列到空间','每一级先把 30 个通道扩展到 120 个，再通过像素重排恢复为 30 个通道，宽高各翻倍，随后使用 LeakyReLU。连续两级把 128 × 128 变成 512 × 512。','#try','输入与输出尺寸'],
+['05 / RGB RESIDUAL + BILINEAR','把学到的细节加回底图','最后的 3 × 3 卷积把 30 个通道转换为 RGB 残差，再与双线性插值底图相加。实验中的 Bicubic 是另算的双三次插值对照。','#benchmark','与 Bicubic 对照']
 ];
 const group=(key,action)=>document.querySelectorAll('['+key+']').forEach(b=>{b.onclick=()=>action(+b.getAttribute(key))});
 const mark=(key,value)=>document.querySelectorAll('['+key+']').forEach(b=>b.setAttribute('aria-pressed',+b.getAttribute(key)===value));
@@ -53,7 +53,7 @@ function paint(){
  b.firstChild.textContent=labels[r.id];b.lastChild.textContent=sign(r.val);
  b.classList.toggle('negative',r.val<0);b.classList.toggle('middle',metric===1&&k===3);
  b.querySelector('em').style.width=49*Math.abs(r.val)/extreme+'%';
- b.onclick=()=>{photo=r.id;chart();get('quality').scrollIntoView()};
+ b.onclick=()=>{photo=r.id;chart();window.openChapter('quality')};
  dst.append(b);
  });
  write('vCondition',qs[quality]);

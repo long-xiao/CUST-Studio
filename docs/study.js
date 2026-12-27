@@ -23,7 +23,7 @@ function profile(){
  stats.forEach((v,n)=>{
  const b=document.createElement('button');b.setAttribute('aria-pressed',n+1===layer);b.setAttribute('aria-label','第 '+(n+1)+' 块平均距离 '+v[0]+' 像素');
  b.innerHTML='<span>'+v[0].toFixed(1)+'</span><i style="height:'+Math.max(1,70*v[0]/hi)+'%"></i><small>0'+(n+1)+'</small>';
- b.onclick=()=>{layer=n+1;read();$('#trace').scrollIntoView()};$('#depthbars').append(b)
+ b.onclick=()=>{layer=n+1;read();window.openChapter('trace')};$('#depthbars').append(b)
  });
 }
 const qs=['无新增','Q95','Q90','Q75','Q50'],avg=qs.map((_,n)=>names.reduce((s,v,k)=>s+sweep[k*5+n][6],0)/7);
@@ -39,7 +39,7 @@ for(const id of [...order,-1]){
  for(let j=0;j<5;j++){
   const val=id<0?avg[j]:sweep[5*id+j][6],el=document.createElement(id<0?'span':'button');
   el.textContent=sign(val);el.className=val<0?'negative':'positive';
-  if(id>=0){el.setAttribute('aria-label',labels[id]+qs[j]+' '+val.toFixed(3)+' dB');el.title='查看对应局部效果';el.style.backgroundColor=val<0?'#ffebe5':'rgba(43,80,241,'+(.035+.16*Math.sqrt(val/9.04))+')';el.onclick=()=>{photo=id;quality=j;chart();$('#quality').scrollIntoView()}};
+  if(id>=0){el.setAttribute('aria-label',labels[id]+qs[j]+' '+val.toFixed(3)+' dB');el.title='查看对应局部效果';el.style.backgroundColor=val<0?'#ffebe5':'rgba(43,80,241,'+(.035+.16*Math.sqrt(val/9.04))+')';el.onclick=()=>{photo=id;quality=j;chart();window.openChapter('quality')}};
   tr.append(el)
  }
  matrix.append(tr)

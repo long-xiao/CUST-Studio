@@ -32,13 +32,13 @@
     const rate = (100 * wins / rows.length).toFixed(1) + '%';
     const delta = psnr ? 'ΔPSNR (dB)' : 'ΔSSIM';
     switches.forEach(button => button.setAttribute('aria-pressed', button.dataset.metric === metric));
-    find('h3').textContent = en ? 'Q50 · Do both metrics agree?' : 'Q50 下，换个指标，结论会变吗？';
+    find('h3').textContent = en ? 'PSNR and SSIM at Q50' : 'Q50 下的 PSNR 与 SSIM';
     find('#m22wins').innerHTML = '<b>' + wins + '/' + rows.length + '</b> ' +
       (en ? 'CUST wins · ' : 'CUST 胜率 · ') + metric.toUpperCase() + ' · ' + rate;
     const p = signed(grain[6], 5) + ' dB', s = signed(grain[7], 7);
     find('#m22note').textContent = en
       ? 'Only grain changes sides. Against Bicubic, PSNR shifts by ' + p + ' and SSIM by ' + s + '. These small changes do not establish a visible improvement.'
-      : '只有随机颗粒的胜负反转。与 Bicubic 相比，PSNR 变化为 ' + p + '，SSIM 变化为 ' + s + '。差异很小，无法据此判断肉眼可见的改善。';
+      : '只有随机颗粒在两项指标上的增益符号不同。与 Bicubic 相比，PSNR 变化为 ' + p + '，SSIM 变化为 ' + s + '。差异很小，无法据此判断肉眼可见的改善。';
     find('a').textContent = en ? 'Download scores ↓' : '下载逐图数据 ↓';
     find('.m22axis').innerHTML = '<span>Q50</span><span><i>−' + max + '</i><i>0</i><i>+' + max + '</i></span><span>' + delta + '</span>';
     const list = find('#m22plot');

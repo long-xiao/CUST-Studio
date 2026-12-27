@@ -113,12 +113,12 @@ function labels(){
  }
  root.setAttribute('aria-label',L('分组注意力动画，空格播放，方向键切换步骤','Attention animation. Space to play, arrows to step.'));
  put('note',L('第 4 块左上分区的实测数据。运动轨迹是教学示意，点代表特征位置。空格播放或暂停，左右键切换步骤。','Recorded in block 4, upper-left region. Motion illustrates feature positions. Space plays or pauses. Arrow keys change steps.'));
- put('carry',L('在追踪器中查看此点 ↘','Inspect this query ↘'));
+ put('carry',L('追踪这个点','Inspect this query ↘'));
  stage=-1;render()
 }
 function describe(s){
  const k=q.keys.length,n=group.size,m=top.reduce((a,b)=>a+b[2],0),id=q.id,lo=score[99][1],hi=score[0][1];
- const titles=L(['把图像分成小窗','为橙点选一个代表','谁选了同一个代表？','把同组位置排在一起','只保留同组候选','让权重决定贡献','把结果放回原位','检查重建的细节'],['Split into windows','Pick a representative','Who chose the same one?','Sort by group ID','Mask other groups','Weight the values','Restore spatial order','Inspect the output']);
+ const titles=L(['把图像分成小窗','为橙点选一个代表','共享同一代表的位置','把同组位置排在一起','只保留同组候选','让权重决定贡献','把结果放回原位','检查重建的细节'],['Split into windows','Pick a representative','Shared representative','Sort by group ID','Mask other groups','Weight the values','Restore spatial order','Inspect the output']);
  const texts=L([
  '左图取自输入的左上角。网络在对应的 80 × 80 特征区域里，给每个 8 × 8 小窗计算一个平均特征。',
  '用橙点的特征与 100 个窗口的平均特征做点积。颜色越亮，得分越高。白框标出得分最高的窗口。',

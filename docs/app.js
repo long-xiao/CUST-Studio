@@ -133,5 +133,9 @@ function near15(target,fn){
  io.observe(target);
  for(const name of ['focusin','pointerdown'])target.addEventListener(name,once,{once:true,capture:true});
 }
-near15($('#compare'),()=>{traceAwake=true;read()});
-near15($('#motion13'),()=>{let s=document.createElement('script');s.src='motion.js';document.body.append(s)});
+// The trace depends on profile() in study.js. A deep link or restored
+// scroll position can intersect the panel before the next script loads.
+document.addEventListener('DOMContentLoaded', () => {
+  near15($('#compare'),()=>{traceAwake=true;read()});
+  near15($('#motion13'),()=>{let s=document.createElement('script');s.src='motion.js';document.body.append(s)});
+}, {once:true});

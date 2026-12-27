@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src blob:; worker-src blob:; img-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>CUST ×4  |  单图超分辨率 · 一次真实的注意力追踪</title><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="metric22.css"><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src blob:; worker-src blob:; img-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>CUST ×4  |  单图超分辨率 · 一次真实的注意力追踪</title><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="metric22.css"><link rel="stylesheet" href="overview23.css"><style>
 #walk17{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 14px}
 #walk17 div{padding:16px;border:1px solid #cddbf3;border-radius:13px;background:#f5f8ff;color:#193461;font:15px/1.6 system-ui,sans-serif}
 #walk17 b{display:block;color:#184ac7;margin-bottom:5px}
@@ -15,6 +15,11 @@
 <p class="papername">Clustered Unit-level Similarity Transformer<br> for Lightweight Image Super-Resolution</p>
 <h2>放大四倍，哪些细节能回来？</h2>
 <p class="lead">拖动滑杆看街牌上的小字。打开全屏，换成高清原图作对照，再试试 JPEG 压缩后还能读出多少。</p>
+<div id="facts23">
+<a href="#benchmark"><b>119</b><span>标准集图像</span></a>
+<a href="#paper23"><b>&lt; 0.01 <small>dB</small></b><span>与论文的 PSNR 差</span></a>
+<a href="#sweep14"><b>1,898</b><span>干预实验记录</span></a>
+</div>
 <div class="actions"><a href="#architecture" id="startTour"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.9L14 8 3 14.1Z" fill="currentColor"/></svg>两分钟导览</a><a href="https://arxiv.org/abs/2607.11088">原论文 ↗</a><a href="https://github.com/jwgdmkj/CUST">作者代码 ↗</a></div><p id="quick17"><a href="#film">▶ 90 秒看实验</a>　·　<a href="#quality">查看压缩反例</a></p>
 <div class="credit">非官方课程复现 <span>·</span> Small <span>·</span> 309,213 个参数</div>
 </div><div class="heroFig">
@@ -100,7 +105,7 @@
 <div class="kicker">03　/　STANDARD BENCHMARK　·　×4</div>
 <h2 id="bm-title">Set5 与 Set14 的复现结果</h2>
 <p class="bm-sub">CUST-Small ×4 在 Set5 和 Set14 的 19 张图上，PSNR 和 SSIM 均高于 Bicubic。下表按图等权平均，差值为实测减论文。</p>
-<div class="xLinks"><a href="#urban14">查看 Urban100 的完整结果 ↓</a></div><div class="bm-table" role="table" aria-label="论文与实测对比，每格依次为 PSNR（dB）和 SSIM">
+<div id="paper23"><strong>三组平均 PSNR 与论文的差值</strong><span>Set5　−0.0068 dB</span><span>Set14　+0.0023 dB</span><a href="#urban14">Urban100　−0.0041 dB ↓</a></div><div class="xLinks"><a href="#urban14">查看 Urban100 的完整结果 ↓</a></div><div class="bm-table" role="table" aria-label="论文与实测对比，每格依次为 PSNR（dB）和 SSIM">
 <div class="bm-row bm-head" role="row"><b role="columnheader">数据集</b><b role="columnheader">Bicubic</b><b role="columnheader"><a href="https://arxiv.org/pdf/2607.11088#page=9">论文表 2 ↗</a></b><b role="columnheader">CUST 实测</b><b role="columnheader">实测 − 论文</b></div>
 </div>
 <div class="bm-meta"><span>PSNR (dB) / SSIM　·　Y 通道　·　裁边 4 px　·　RTX 5070 Ti</span><a href="benchmark/CUST-benchmark.html">查看四组配置与逐图记录 ↗</a></div>
@@ -267,7 +272,7 @@
 <details class="explain"><summary>图片怎样处理？结果与 PyTorch 有何差别？</summary>
 <p>网页使用本地 CPU 后台线程运行 Small ×4 的 8 个主块和两级像素重排，权重来自作者的 params，保留 309,213 个浮点参数。<a href="CUST-LICENSE.txt">原仓库 MIT 许可</a>。浏览器和 PyTorch 的浮点运算与分组排序可能有差异。<a href="browser-check.csv" download>下载九例逐像素对照</a>。</p>
 <p>输入上限为 128 × 128，输出上限为 512 × 512。整图模式按比例缩小大图，原图局部模式取未经缩放的矩形。过短的边会先镜像扩展到 41 像素，模型输出再裁回相应尺寸。透明部分合成白色，动图只处理静态帧。左侧为同一输入的双三次插值。未知高清参考时不计算 PSNR。</p>
-<p>图片留在本机。处理时可以取消或换图。较慢设备可选 80 px。前面的实验使用固定样本。</p></details></section><section id="resources"><div class="kicker">07　/　RESOURCES</div><h2>实验记录与引用</h2><div style="margin:18px 0 26px"><a href="https://arxiv.org/pdf/2607.11088" target="_blank" rel="noopener">Paper PDF ↗</a>　·　<a href="https://github.com/long-xiao/CUST-Studio/blob/main/REPRODUCE.md">Reproduction guide ↗</a>　·　<a href="https://github.com/long-xiao/CUST-Studio/tree/main/reproduce">Run benchmarks ↗</a>　·　<a href="https://github.com/long-xiao/CUST-Studio/tree/main/docs">Page source ↗</a>
+<p>图片留在本机。处理时可以取消或换图。较慢设备可选 80 px。前面的实验使用固定样本。</p></details></section><section id="resources"><div class="kicker">07　/　RESOURCES</div><h2>实验记录与引用</h2><div style="margin:18px 0 26px"><div class="links23"><a href="https://arxiv.org/pdf/2607.11088" target="_blank" rel="noopener">原论文 PDF ↗</a><a href="https://github.com/long-xiao/CUST-Studio/blob/main/REPRODUCE.md">复现指南 ↗</a><a href="https://github.com/long-xiao/CUST-Studio/tree/main/reproduce">运行标准评测 ↗</a><a href="https://github.com/long-xiao/CUST-Studio/blob/main/reproduce/verified.txt">核对 119 张输出 ↗</a><a href="https://github.com/long-xiao/CUST-Studio/tree/main/docs">网页源码 ↗</a></div>
 <details id="film"><summary style="cursor:pointer;padding:16px 0">▶　CUST ×4　 /　Results　·　01:30</summary><video controls playsinline preload="none" style="display:block;width:100%;max-width:960px;margin:auto" aria-label="CUST x4 comparison, benchmarks, interventions, JPEG and inference" src="results.mp4"></video></details></div><div id="note16"><strong>原论文与本次复现</strong><p>公开版 · 逐图指标与本地权重加载</p><p>Jeongsoo Kim · ECCV 2026 · LNCS 17028 · 425–444 · <a href="https://doi.org/10.1007/978-3-032-37624-4_26">DOI ↗</a> · <a href="https://arxiv.org/abs/2607.11088v1">arXiv v1 ↗</a></p><p>本页复现 Small ×4 的推理，在三个标准集上测试 119 张图。七张演示图另做 JPEG 对照，固定权重的干预实验使用其中七图及 Set5、Set14，未重新训练。</p><a href="SOURCES.md">复现实验与来源</a></div>
 <div class="downloads"><a download href="CUST-motion.html">CUST Motion HTML ↓</a><a href="verify_scores.py" download>核验脚本 ↓</a><a href="quality.csv" download>压缩实验 CSV ↓</a><a href="layers.csv" download>跨层统计 CSV ↓</a><a href="validation.json">追踪校验 JSON ↗</a><a href="manifest.json">输入与输出校验值 ↗</a></div>
 <p class="small"><b>实拍图片</b>　<a href="https://commons.wikimedia.org/wiki/File:Old_Hill_Street_Police_Station.jpg">新加坡旧禧街警察局 · Serinchii</a>，原图及本页由此图衍生的裁切、压缩和超分结果均采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。<a href="https://commons.wikimedia.org/wiki/File:TetonsSunrise_crop.jpg">提顿山日出 · Jon Sullivan</a>，公共领域。<a href="https://commons.wikimedia.org/wiki/File:Street_sign_Trafalgar_Square.JPG">伦敦特拉法加广场街牌 · Bert Seghers</a>，CC0，取 1280 像素预览版。三张照片均从维基共享资源取得，先裁切再用 Lanczos 缩至 512 × 512。坐标和文件指纹见校验记录。</p>

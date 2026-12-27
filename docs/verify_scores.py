@@ -291,6 +291,19 @@ for index, measure, expected in [(6, "psnr", 2), (7, "ssim", 3)]:
 assert float(q50["grain"]["delta_psnr"]) < 0 < float(q50["grain"]["delta_ssim"])
 assert 'id="metric22"' in html and 'src="metric22.js"' in html
 print("JPEG Q50: 2/7 positive PSNR differences, 3/7 positive SSIM differences")
+assert html.count('id="facts23"') == 1
+assert all(mark in html for mark in ['<b>119</b>', '&lt; 0.01 <small>dB', '<b>1,898</b>'])
+assert len(table("study14/all.csv")) == 1898
+# Contrast each dataset average with the printed precision of Table 2.
+for ds, count, paper in [("Set5", 5, 32.46), ("Set14", 14, 28.85), ("Urban100", 100, 26.60)]:
+    if ds == "Urban100":
+        scores = [float(row["psnr"]) for row in table("study14/Urban100.csv")]
+    else:
+        scores = [float(row["psnr_y_db"]) for row in table("benchmark/CUST-images.csv")
+                  if (row["dataset"], row["setting"], row["branch"]) == (ds, "run1", "params")]
+    difference = statistics.mean(scores) - paper
+    assert len(scores) == count and abs(difference) < 0.01
+    assert ds + "　" + f"{difference:+.4f} dB".replace("-", "−") in html
 for f in read('SHA256SUMS').splitlines():
     digest,name=f.split('  ',1)
     pp=(site/name).resolve()

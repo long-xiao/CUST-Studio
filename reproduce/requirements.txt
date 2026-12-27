@@ -1,0 +1,4 @@
+# Install the correct PyTorch 2.10.0 CPU/CUDA build first. See README.md.
+numpy==2.2.6
+Pillow==13.0.0
+einops==0.8.1

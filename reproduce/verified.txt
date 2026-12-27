@@ -1,0 +1,21 @@
+CUST Small x4 | FP32 | params | EDSR paired inputs
+NVIDIA GeForce RTX 5070 Ti | PyTorch 2.10.0+cu128 | Python 3.12.10 | Pillow 13.0.0
+Checkpoint SHA-256 0c7f4fe58b6819e2f1e23b8af293d2bde734f9e7327ec6bf5739f16b41cfab29
+
+Freshly generated PNGs and metrics compared to the saved project records, not to paper weights or outputs.
+
+Set5  matching PNG SHA-256: 5/5
+  psnr_y_db  mean=32.45317116  max absolute difference=0
+  ssim_y     mean=0.89811377  max absolute difference=0
+  bc_psnr    mean=28.42901726  max absolute difference=0
+  bc_ssim    mean=0.81113544  max absolute difference=0
+Set14  matching PNG SHA-256: 14/14
+  psnr_y_db  mean=28.85229015  max absolute difference=0
+  ssim_y     mean=0.78637195  max absolute difference=0
+  bc_psnr    mean=26.08840111  max absolute difference=0
+  bc_ssim    mean=0.70479910  max absolute difference=0
+Urban100  matching PNG SHA-256: 100/100
+  psnr_y_db  mean=26.59594997  max absolute difference=0
+  ssim_y     mean=0.79944953  max absolute difference=0
+  bc_psnr    mean=23.13679070  max absolute difference=0
+  bc_ssim    mean=0.65795247  max absolute difference=0

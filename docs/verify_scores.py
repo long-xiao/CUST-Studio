@@ -279,6 +279,18 @@ assert 'CUST_WEIGHTS=' not in read('records.js')
 assert len(list((site/'lab').glob('*.png')))==357
 assert len(list(site.glob('*.png')))==112
 assert not list((site/'study14').glob('*.png'))
+# Compare both measures at Q50 with the downloadable paired records.
+q50 = {row["case"]: row for row in table("quality.csv") if row["condition"] == "50"}
+assert len(q50) == 7
+for index, measure, expected in [(6, "psnr", 2), (7, "ssim", 3)]:
+    key = "delta_" + measure
+    assert sum(float(row[key]) > 0 for row in q50.values()) == expected
+    for row in sweep:
+        if row[1] == "q50":
+            assert row[index] == float(q50[row[0]][key])
+assert float(q50["grain"]["delta_psnr"]) < 0 < float(q50["grain"]["delta_ssim"])
+assert 'id="metric22"' in html and 'src="metric22.js"' in html
+print("JPEG Q50: 2/7 positive PSNR differences, 3/7 positive SSIM differences")
 for f in read('SHA256SUMS').splitlines():
     digest,name=f.split('  ',1)
     pp=(site/name).resolve()

@@ -368,7 +368,7 @@ const words={"▶ 90 秒看实验": "▶ 90-second walkthrough", "查看压缩�
  "图片只在本机处理。整图模式先将长边限制在 128 px 以内，再放大 4 倍。要查看原始像素，请选“原图局部”。": "Your image stays on this device. Full image limits the long side to 128 px before 4× upscaling. Choose Native crop to work with original pixels.",
  "JPG、PNG、WebP · 最大 20 MB · 输出长边最多 512 px": "JPG, PNG, WebP · 20 MB max · output up to 512 px on the long side",
  "对比均值、中位数和胜率 ↓": "Compare mean, median and win rate ↓",
- "Q50 下均值为正，为什么 7 张里有 5 张落后？": "At Q50 the mean is positive. Why do five of seven images lose?",
+ "Q50 下 PSNR 平均提高，为什么 7 张里有 5 张落后？": "At Q50, mean PSNR rises. Why do five of seven images lose?",
  "切换统计量，点选柱子查看各档分布。增益按 CUST 减去 Bicubic 计算，橙色表示落后。": "Switch statistics and select a bar to inspect its distribution. Gain is CUST minus Bicubic. Orange marks a loss."
 };
 const patterns=[
